@@ -1,24 +1,24 @@
 address	name	size	chunk	strings_referenced
 00102ad4	__on_dlclose	12	part001.c	
 00102ae0	__emutls_unregister_key	4	part001.c	
-00102ae8	operator()	8	part001.c	
-00102af0	operator()	8	part001.c	
-00102af8	KeyValueStore	936	part001.c	KeyValueStore | Failed to create kv store %s | Cannot create read-only in-memory database. | Failed to open %s, error: %s | SELECT value FROM keys_table WHERE key = ? AND ns = ? | INSERT OR REPLACE INTO keys_table (key, value, ns) VALUES (?, ?, ?) | DELETE FROM keys_table WHERE key = ? and ns = ? | SELECT key FROM keys_table WHERE ns = ? | Failed to prepare statements. | Failed to open database as
-00102ea0	closeDb	124	part001.c	
-00102f1c	get	400	part001.c	KeyValueStore | KeyValueStore not initialized | Failed to bind retrieve statement
-001030ac	checkInitialized	60	part001.c	KeyValueStore | KeyValueStore not initialized
-001030e8	emplace<char_const*,void>	208	part001.c	
-001031b8	set	356	part001.c	KeyValueStore | KeyValueStore not initialized | Failed to bind set statement | Failed to set key %s, error=%s
-0010331c	remove	280	part001.c	KeyValueStore | KeyValueStore not initialized | Failed to bind remove statement | Failed to remove key, error=%s
-00103434	~KeyValueStore	152	part001.c	
-001034cc	~KeyValueStore	36	part001.c	
-001034f0	list	476	part001.c	KeyValueStore | KeyValueStore not initialized | Failed to bind list statement | Failed to list all keys: %d
-001036cc	isInitialized	8	part001.c	
-001036d4	__emplace_unique_key_args<std::string,std::string>	776	part001.c	
-001039dc	rehash	228	part001.c	
-00103ac0	operator()	536	part001.c	
-00103cd8	__hash_len_0_to_16	260	part001.c	
-00103ddc	__hash_len_17_to_32	184	part001.c	
-00103e94	__hash_len_33_to_64	192	part001.c	
-00103f54	__rehash	600	part001.c	
+00102ae8	OVR::OS::SqliteDeleter::operator()	8	part001.c	
+00102af0	OVR::OS::SqliteStatementDeleter::operator()	8	part001.c	
+00102af8	OVR::OS::KeyValueStore::KeyValueStore	936	part001.c	"KeyValueStore" | "Failed to create kv store %s" | "Cannot create read-only in-memory database." | "Failed to open %s, error: %s" | "SELECT value FROM keys_table WHERE key = ? AND ns = ?" | "INSERT OR REPLACE INTO keys_table (key, value, ns) VALUES (?, ?, ?)" | "DELETE FROM keys_table WHERE key = ? and ns = ?" | "SELECT key FROM keys_table WHERE ns = ?" | "Failed to prepare statements." | "Failed to open database as read write: %s" | "CREATE TABLE IF NOT EXISTS keys_table (ns TEXT, key TEXT, value TEXT, PRIMARY KEY(ns,key))" | "Failed to create table, error: %s" | "PRAGMA journal_mode=WAL;" | "Failed to set WAL, error: %s" | "PRAGMA journal_size_limit=100000;" | "Failed to set WAL journal limit, error: %s"
+00102ea0	OVR::OS::KeyValueStore::closeDb	124	part001.c	
+00102f1c	OVR::OS::KeyValueStore::get	400	part001.c	"KeyValueStore" | "KeyValueStore not initialized" | "Failed to bind retrieve statement"
+001030ac	OVR::OS::KeyValueStore::checkInitialized	60	part001.c	"KeyValueStore" | "KeyValueStore not initialized"
+001030e8	std::optional<std::string>::emplace<char_const*,void>	208	part001.c	
+001031b8	OVR::OS::KeyValueStore::set	356	part001.c	"KeyValueStore" | "KeyValueStore not initialized" | "Failed to bind set statement" | "Failed to set key %s, error=%s"
+0010331c	OVR::OS::KeyValueStore::remove	280	part001.c	"KeyValueStore" | "KeyValueStore not initialized" | "Failed to bind remove statement" | "Failed to remove key, error=%s"
+00103434	OVR::OS::KeyValueStore::~KeyValueStore	152	part001.c	
+001034cc	OVR::OS::KeyValueStore::~KeyValueStore	36	part001.c	
+001034f0	OVR::OS::KeyValueStore::list	476	part001.c	"KeyValueStore" | "KeyValueStore not initialized" | "Failed to bind list statement" | "Failed to list all keys: %d"
+001036cc	OVR::OS::KeyValueStore::isInitialized	8	part001.c	
+001036d4	std::__hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::string>>::__emplace_unique_key_args<std::string,std::string>	776	part001.c	
+001039dc	std::__hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::string>>::rehash	228	part001.c	
+00103ac0	std::__murmur2_or_cityhash<unsigned_long,64ul>::operator()	536	part001.c	
+00103cd8	std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_0_to_16	260	part001.c	
+00103ddc	std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_17_to_32	184	part001.c	
+00103e94	std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_33_to_64	192	part001.c	
+00103f54	std::__hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::string>>::__rehash	600	part001.c	
 001041b0	FUN_001041b0	20	part001.c	

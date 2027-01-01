@@ -4,33 +4,30 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Source file | Functions |
 |---|---|
-| `buck-out/gen/arvr/libraries/visioninterface/products/monterey/monterey_tracker_torch_ops_with_dpe_aten/RegisterCPU.cpp` | 265 |
-| `xplat/caffe2/torch/csrc/jit/serialization/unpickler.cpp` | 118 |
-| `xplat/caffe2/fb/custom_ops/nimble/dpe_operators.cpp` | 101 |
-| `xplat/caffe2/torch/csrc/jit/mobile/function.cpp` | 64 |
-| `xplat/folly/executors/CPUThreadPoolExecutor.cpp` | 62 |
-| `xplat/caffe2/torch/csrc/jit/mobile/flatbuffer_loader.cpp` | 54 |
-| `xplat/folly/executors/ThreadPoolExecutor.cpp` | 42 |
-| `xplat/caffe2/aten/src/ATen/FunctionalTensorWrapper.cpp` | 40 |
-| `xplat/caffe2/aten/src/ATen/FunctionalizeFallbackKernel.cpp` | 40 |
-| `xplat/caffe2/c10/core/TensorImpl.cpp` | 40 |
-| `xplat/caffe2/aten/src/ATen/core/ivalue.cpp` | 28 |
-| `xplat/caffe2/aten/src/ATen/record_function.cpp` | 27 |
+| `xplat/caffe2/fb/custom_ops/nimble/dpe_operators.cpp` | 100 |
+| `xplat/folly/executors/CPUThreadPoolExecutor.cpp` | 48 |
+| `xplat/caffe2/torch/csrc/jit/serialization/unpickler.cpp` | 45 |
+| `xplat/caffe2/torch/csrc/jit/mobile/function.cpp` | 41 |
+| `xplat/caffe2/torch/csrc/jit/mobile/flatbuffer_loader.cpp` | 40 |
+| `xplat/caffe2/aten/src/ATen/core/ivalue.cpp` | 26 |
+| `xplat/folly/executors/ThreadPoolExecutor.cpp` | 25 |
+| `xplat/caffe2/aten/src/ATen/record_function.cpp` | 24 |
+| `xplat/caffe2/aten/src/ATen/FunctionalTensorWrapper.cpp` | 23 |
+| `xplat/caffe2/aten/src/ATen/FunctionalizeFallbackKernel.cpp` | 22 |
+| `xplat/caffe2/c10/core/TensorImpl.cpp` | 22 |
 | `buck-out/gen/9c195425/xplat/caffe2/gen_aten/core/TensorMethods.cpp` | 18 |
 | `xplat/caffe2/aten/src/ATen/NamedTensorUtils.cpp` | 16 |
-| `xplat/caffe2/aten/src/ATen/core/dispatch/Dispatcher.cpp` | 16 |
-| `xplat/caffe2/aten/src/ATen/EmptyTensor.cpp` | 15 |
 | `xplat/caffe2/aten/src/ATen/core/dispatch/OperatorEntry.cpp` | 13 |
-| `xplat/caffe2/aten/src/ATen/core/dynamic_type.cpp` | 12 |
-| `xplat/caffe2/torch/csrc/jit/mobile/import.cpp` | 12 |
-| `xplat/caffe2/aten/src/ATen/core/class_type.cpp` | 11 |
+| `xplat/caffe2/aten/src/ATen/core/dispatch/Dispatcher.cpp` | 12 |
+| `xplat/caffe2/aten/src/ATen/EmptyTensor.cpp` | 11 |
 | `xplat/caffe2/torch/csrc/jit/mobile/type_parser.cpp` | 11 |
-| `xplat/caffe2/caffe2/serialize/inline_container.cc` | 10 |
+| `xplat/caffe2/aten/src/ATen/core/class_type.cpp` | 10 |
 | `xplat/folly/dynamic.cpp` | 10 |
-| `xplat/caffe2/aten/src/ATen/SparseCsrTensorImpl.cpp` | 9 |
-| `xplat/caffe2/aten/src/ATen/SparseTensorImpl.cpp` | 8 |
-| `xplat/caffe2/aten/src/ATen/core/type.cpp` | 7 |
+| `xplat/caffe2/aten/src/ATen/SparseCsrTensorImpl.cpp` | 8 |
+| `xplat/caffe2/caffe2/serialize/inline_container.cc` | 7 |
 | `xplat/caffe2/torch/csrc/jit/frontend/schema_type_parser.cpp` | 7 |
+| `xplat/caffe2/torch/csrc/jit/mobile/import.cpp` | 7 |
+| `xplat/caffe2/aten/src/ATen/SparseTensorImpl.cpp` | 6 |
 | `xplat/caffe2/aten/src/ATen/core/library.cpp` | 6 |
 | `xplat/caffe2/c10/core/DispatchKeySet.cpp` | 6 |
 | `xplat/caffe2/caffe2/utils/threadpool/pthreadpool-cpp.cc` | 6 |
@@ -38,51 +35,36 @@ Grouped by the source path a function's strings name. A function that names seve
 | `xplat/caffe2/aten/src/ATen/TensorIndexing.cpp` | 5 |
 | `xplat/caffe2/c10/mobile/CPUProfilingAllocator.cpp` | 5 |
 | `xplat/caffe2/torch/csrc/jit/mobile/module.cpp` | 5 |
-| `xplat/caffe2/torch/csrc/jit/mobile/parse_bytecode.cpp` | 5 |
 | `xplat/caffe2/torch/csrc/jit/mobile/promoted_prim_ops.cpp` | 5 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Core/cholmod_memory.c` | 4 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Core/cholmod_sparse.c` | 4 |
 | `xplat/caffe2/aten/src/ATen/ExpandUtils.cpp` | 4 |
 | `xplat/caffe2/aten/src/ATen/MemoryOverlap.cpp` | 4 |
-| `xplat/caffe2/caffe2/serialize/file_adapter.cc` | 4 |
+| `xplat/caffe2/aten/src/ATen/core/dynamic_type.cpp` | 4 |
+| `xplat/caffe2/torch/csrc/jit/mobile/parse_bytecode.cpp` | 4 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Core/cholmod_dense.c` | 3 |
-| `xplat/caffe2/aten/src/ATen/FunctionalStorageImpl.cpp` | 3 |
-| `xplat/caffe2/aten/src/ATen/ParallelNative.cpp` | 3 |
+| `buck-out/gen/arvr/libraries/visioninterface/products/monterey/monterey_tracker_torch_ops_with_dpe_aten/RegisterCPU.cpp` | 3 |
 | `xplat/caffe2/aten/src/ATen/core/custom_class.cpp` | 3 |
 | `xplat/caffe2/c10/core/UndefinedTensorImpl.cpp` | 3 |
 | `xplat/caffe2/torch/csrc/jit/frontend/function_schema_parser.cpp` | 3 |
-| `xplat/folly/Executor.cpp` | 3 |
 | `xplat/folly/fibers/Fiber.cpp` | 3 |
-| `xplat/folly/json.cpp` | 3 |
-| `arvr/projects/nimble/common/Math/Optimize.cpp` | 2 |
-| `arvr/projects/nimble/common/MonoHandDetection/CNNHandHeatmapDetector.cpp` | 2 |
-| `arvr/projects/nimble/common/MonoHandLandmark/LandmarkCNNBase.cpp` | 2 |
-| `arvr/projects/nimble/common/Utility/IK/PCAPosePriorConstraint.cpp` | 2 |
-| `arvr/projects/nimble/common/Utility/IK/PointDistanceConstraint.cpp` | 2 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Cholesky/cholmod_analyze.c` | 2 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Cholesky/cholmod_rowfac.c` | 2 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Partition/cholmod_metis.c` | 2 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Supernodal/cholmod_super_solve.c` | 2 |
-| `third-party/boost/boost/boost/property_tree/detail/ptree_implementation.hpp` | 2 |
+| `xplat/caffe2/aten/src/ATen/FunctionalStorageImpl.cpp` | 2 |
+| `xplat/caffe2/aten/src/ATen/ParallelNative.cpp` | 2 |
 | `xplat/caffe2/aten/src/ATen/core/NamedTensor.cpp` | 2 |
 | `xplat/caffe2/aten/src/ATen/core/boxing/KernelFunction.cpp` | 2 |
 | `xplat/caffe2/aten/src/ATen/core/dispatch/DispatchKeyExtractor.cpp` | 2 |
 | `xplat/caffe2/aten/src/ATen/native/DispatchStub.cpp` | 2 |
 | `xplat/caffe2/c10/core/SymInt.cpp` | 2 |
-| `xplat/caffe2/c10/core/WrapDimMinimal.cpp` | 2 |
+| `xplat/caffe2/caffe2/serialize/file_adapter.cc` | 2 |
 | `xplat/caffe2/torch/csrc/jit/runtime/vararg_functions.cpp` | 2 |
 | `xplat/caffe2/torch/csrc/profiler/perf.cpp` | 2 |
+| `xplat/folly/Executor.cpp` | 2 |
+| `xplat/folly/json.cpp` | 2 |
 | `xplat/folly/synchronization/HazptrDomain.h` | 2 |
-| `arvr/projects/bolt/bolt/nn/TorchDelegate.cpp` | 1 |
-| `arvr/projects/nimble/common/MonoHandDetection/CNNDetectorBase.cpp` | 1 |
-| `arvr/projects/nimble/common/MonoHandDetection/CNNHandBodyDetector.cpp` | 1 |
-| `arvr/projects/nimble/common/MonoHandDetection/CNNHandRegressionSeacliffFlippedDetector.cpp` | 1 |
-| `arvr/projects/nimble/common/MonoHandDetection/CNNHandRegressionSeacliffNoResize.cpp` | 1 |
-| `arvr/projects/nimble/common/MonoHandDetection/SelectiveCameraDetector.cpp` | 1 |
-| `arvr/projects/nimble/common/MonoHandLandmark/ContourSingleFrameLandmarkCNN.cpp` | 1 |
-| `arvr/projects/nimble/common/MonoHandLandmark/TwoHandLandmarkCNN.cpp` | 1 |
-| `arvr/projects/nimble/common/Utility/IK/RelativeDistanceConstraint.cpp` | 1 |
-| `arvr/projects/nimble/common/Utility/IK/TemporalConstraints.cpp` | 1 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Cholesky/cholmod_amd.c` | 1 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Cholesky/cholmod_colamd.c` | 1 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Cholesky/cholmod_etree.c` | 1 |
@@ -102,23 +84,18 @@ Grouped by the source path a function's strings name. A function that names seve
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Partition/cholmod_csymamd.c` | 1 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Partition/cholmod_nesdis.c` | 1 |
 | `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Supernodal/cholmod_super_symbolic.c` | 1 |
-| `buck-out/gen/9c195425/xplat/caffe2/gen_aten/Functions.cpp` | 1 |
-| `third-party/boost/boost/boost/property_tree/json_parser/detail/parser.hpp` | 1 |
-| `third-party/boost/boost/boost/uuid/detail/sha1.hpp` | 1 |
 | `third-party/glog/glog-0.3.4/src/logging.cc` | 1 |
 | `xplat/caffe2/aten/src/ATen/AccumulateType.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/CPUGeneratorImpl.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/Context.cpp` | 1 |
-| `xplat/caffe2/aten/src/ATen/ParallelThreadPoolNative.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/ScalarOps.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/TensorNames.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/TensorUtils.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/core/Dimname.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/core/VariableHooksInterface.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/core/tensor_type.cpp` | 1 |
-| `xplat/caffe2/aten/src/ATen/core/union_type.cpp` | 1 |
+| `xplat/caffe2/aten/src/ATen/core/type.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/metal/Context.cpp` | 1 |
-| `xplat/caffe2/aten/src/ATen/native/cpu/AdaptiveAvgPoolKernel.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/native/mkldnn/Matmul.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/native/prim_native_functions.cpp` | 1 |
 | `xplat/caffe2/aten/src/ATen/native/quantized/cpu/init_qnnpack.cpp` | 1 |
@@ -131,20 +108,16 @@ Grouped by the source path a function's strings name. A function that names seve
 | `xplat/caffe2/c10/core/impl/SizesAndStrides.cpp` | 1 |
 | `xplat/caffe2/c10/core/impl/TorchDispatchModeTLS.cpp` | 1 |
 | `xplat/caffe2/c10/core/impl/alloc_cpu.cpp` | 1 |
-| `xplat/caffe2/c10/util/Logging.cpp` | 1 |
 | `xplat/caffe2/c10/util/typeid.cpp` | 1 |
 | `xplat/caffe2/caffe2/serialize/istream_adapter.cc` | 1 |
 | `xplat/caffe2/caffe2/utils/threadpool/ThreadPool.cc` | 1 |
 | `xplat/caffe2/fb/custom_ops/roi_align/torch/roi_align-cpu.cpp` | 1 |
-| `xplat/caffe2/torch/csrc/autograd/autograd_meta.cpp` | 1 |
 | `xplat/caffe2/torch/csrc/autograd/forward_grad.cpp` | 1 |
 | `xplat/caffe2/torch/csrc/autograd/profiler_kineto.cpp` | 1 |
 | `xplat/caffe2/torch/csrc/jit/frontend/source_range.cpp` | 1 |
 | `xplat/caffe2/torch/csrc/jit/mobile/interpreter.cpp` | 1 |
 | `xplat/caffe2/torch/csrc/jit/mobile/parse_operators.cpp` | 1 |
 | `xplat/caffe2/torch/csrc/jit/mobile/prim_ops_registery.cpp` | 1 |
-| `xplat/caffe2/torch/csrc/jit/mobile/register_ops_common_utils.cpp` | 1 |
-| `xplat/caffe2/torch/csrc/jit/runtime/operator.cpp` | 1 |
 | `xplat/caffe2/torch/csrc/jit/runtime/slice_indices_adjust.cpp` | 1 |
 | `xplat/folly/File.cpp` | 1 |
 | `xplat/folly/detail/MemoryIdler.cpp` | 1 |
@@ -152,101 +125,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `xplat/folly/io/IOBuf.cpp` | 1 |
 | `xplat/folly/synchronization/HazptrObj.h` | 1 |
 | `xplat/thrift/lib/cpp2/protocol/Protocol.h` | 1 |
-
-## `arvr/projects/bolt/bolt/nn/TorchDelegate.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `008acfc8` | `std::abs` | 7848 | tag |
-
-## `arvr/projects/nimble/common/Math/Optimize.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `017537a4` | `Optimize__src_Optimize__017537a4` | 492 | source |
-| `01753a30` | `Optimize__src_Optimize__01753a30` | 8588 | source |
-
-## `arvr/projects/nimble/common/MonoHandDetection/CNNDetectorBase.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00dfb4f4` | `nimble::core` | 2568 | tag |
-
-## `arvr/projects/nimble/common/MonoHandDetection/CNNHandBodyDetector.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00dfec28` | `CNNHandBodyDetector__src_CNNHandBodyDetector__00dfec28` | 3940 | source |
-
-## `arvr/projects/nimble/common/MonoHandDetection/CNNHandHeatmapDetector.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00e03664` | `CNNHandHeatmapDetector__src_CNNHandHeatmapDetector__00e03664` | 2532 | source |
-| `00e04204` | `CNNHandHeatmapDetector__src_CNNHandHeatmapDetector__00e04204` | 1284 | source |
-
-## `arvr/projects/nimble/common/MonoHandDetection/CNNHandRegressionSeacliffFlippedDetector.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00e06be8` | `CNNHandRegressionSeacliffFlippedDetector__src_CNNHandRegressionSeacliffFlippedDetector__00e06be8` | 2048 | source |
-
-## `arvr/projects/nimble/common/MonoHandDetection/CNNHandRegressionSeacliffNoResize.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00e08138` | `nimble::core` | 456 | tag |
-
-## `arvr/projects/nimble/common/MonoHandDetection/SelectiveCameraDetector.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00e0bfd4` | `SelectiveCameraDetector__src_SelectiveCameraDetector__00e0bfd4` | 2444 | source |
-
-## `arvr/projects/nimble/common/MonoHandLandmark/ContourSingleFrameLandmarkCNN.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00df4858` | `ContourSingleFrameLandmarkCNN__src_ContourSingleFrameLandmarkCNN__00df4858` | 1400 | source |
-
-## `arvr/projects/nimble/common/MonoHandLandmark/LandmarkCNNBase.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00df1e60` | `LandmarkCNNBase__src_LandmarkCNNBase__00df1e60` | 652 | source |
-| `00df21a0` | `LandmarkCNNBase__src_LandmarkCNNBase__00df21a0` | 1560 | source |
-
-## `arvr/projects/nimble/common/MonoHandLandmark/TwoHandLandmarkCNN.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00df9008` | `TwoHandLandmarkCNN__src_TwoHandLandmarkCNN__00df9008` | 2340 | source |
-
-## `arvr/projects/nimble/common/Utility/IK/PCAPosePriorConstraint.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00e764c0` | `HandPCAPosePriorConstraint::residual` | 1228 | tag |
-| `00e76a3c` | `HandPCAPosePriorConstraint::jacobian` | 620 | tag |
-
-## `arvr/projects/nimble/common/Utility/IK/PointDistanceConstraint.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00e76f44` | `PointDistanceConstraint::residual` | 704 | tag |
-| `00e772a8` | `PointDistanceConstraint::jacobian` | 1152 | tag |
-
-## `arvr/projects/nimble/common/Utility/IK/RelativeDistanceConstraint.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00e782c4` | `RelativeDistanceConstraint::jacobian` | 1564 | tag |
-
-## `arvr/projects/nimble/common/Utility/IK/TemporalConstraints.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00e79ad4` | `TemporalPoseConstraint::jacobian` | 1604 | tag |
 
 ## `arvr/third-party/suitesparse/suitesparse/CHOLMOD/Cholesky/cholmod_amd.c`
 
@@ -426,12 +304,6 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `017fb558` | `cholmod_super_symbolic__FUN_017fb558` | 4184 | source |
 
-## `buck-out/gen/9c195425/xplat/caffe2/gen_aten/Functions.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `014ea8c4` | `Functions__src_Functions__014ea8c4` | 1132 | source |
-
 ## `buck-out/gen/9c195425/xplat/caffe2/gen_aten/core/TensorMethods.cpp`
 
 | Address | Suggested name | Size | Basis |
@@ -462,287 +334,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `012118bc` | `SymInt::check_range` | 548 | tag |
 | `01211ae4` | `RegisterCPU__FUN_01211ae4` | 320 | neighbor |
 | `01211c2c` | `RegisterCPU__src_RegisterCPU__01211c2c` | 420 | source |
-| `01211dd4` | `RegisterCPU__FUN_01211dd4` | 208 | neighbor |
-| `01211ea4` | `RegisterCPU__FUN_01211ea4` | 12 | neighbor |
-| `01211eb0` | `RegisterCPU__FUN_01211eb0` | 376 | neighbor |
-| `0121202c` | `RegisterCPU__FUN_0121202c` | 376 | neighbor |
-| `012121a8` | `RegisterCPU__FUN_012121a8` | 24 | neighbor |
-| `012121c0` | `RegisterCPU__FUN_012121c0` | 32 | neighbor |
-| `012121e0` | `RegisterCPU__FUN_012121e0` | 216 | neighbor |
-| `012122b8` | `RegisterCPU__FUN_012122b8` | 432 | neighbor |
-| `01212468` | `RegisterCPU__FUN_01212468` | 180 | neighbor |
-| `0121251c` | `RegisterCPU__FUN_0121251c` | 24 | neighbor |
-| `01212534` | `RegisterCPU__FUN_01212534` | 216 | neighbor |
-| `0121260c` | `RegisterCPU__FUN_0121260c` | 424 | neighbor |
-| `012127b4` | `RegisterCPU__FUN_012127b4` | 172 | neighbor |
-| `01212860` | `RegisterCPU__FUN_01212860` | 24 | neighbor |
-| `01212878` | `RegisterCPU__FUN_01212878` | 56 | neighbor |
-| `012128b0` | `RegisterCPU__FUN_012128b0` | 12 | neighbor |
-| `012128bc` | `RegisterCPU__FUN_012128bc` | 304 | neighbor |
-| `012129f0` | `RegisterCPU__FUN_012129f0` | 304 | neighbor |
-| `01212b24` | `RegisterCPU__FUN_01212b24` | 68 | neighbor |
-| `01212b68` | `RegisterCPU__FUN_01212b68` | 32 | neighbor |
-| `01212b88` | `RegisterCPU__FUN_01212b88` | 68 | neighbor |
-| `01212bcc` | `RegisterCPU__FUN_01212bcc` | 384 | neighbor |
-| `01212d4c` | `RegisterCPU__FUN_01212d4c` | 88 | neighbor |
-| `01212da4` | `RegisterCPU__FUN_01212da4` | 80 | neighbor |
-| `01212df4` | `RegisterCPU__FUN_01212df4` | 56 | neighbor |
-| `01212e2c` | `RegisterCPU__FUN_01212e2c` | 304 | neighbor |
-| `01212f60` | `RegisterCPU__FUN_01212f60` | 304 | neighbor |
-| `01213094` | `RegisterCPU__FUN_01213094` | 68 | neighbor |
-| `012130d8` | `RegisterCPU__FUN_012130d8` | 68 | neighbor |
-| `0121311c` | `RegisterCPU__FUN_0121311c` | 80 | neighbor |
-| `0121316c` | `RegisterCPU__FUN_0121316c` | 56 | neighbor |
-| `012131a4` | `RegisterCPU__FUN_012131a4` | 304 | neighbor |
-| `012132d8` | `RegisterCPU__FUN_012132d8` | 304 | neighbor |
-| `0121340c` | `RegisterCPU__FUN_0121340c` | 68 | neighbor |
-| `01213450` | `RegisterCPU__FUN_01213450` | 68 | neighbor |
-| `01213494` | `RegisterCPU__FUN_01213494` | 80 | neighbor |
-| `012134e4` | `RegisterCPU__FUN_012134e4` | 208 | neighbor |
-| `012135b4` | `RegisterCPU__FUN_012135b4` | 376 | neighbor |
-| `01213730` | `RegisterCPU__FUN_01213730` | 376 | neighbor |
-| `012138ac` | `RegisterCPU__FUN_012138ac` | 24 | neighbor |
-| `012138c4` | `RegisterCPU__FUN_012138c4` | 216 | neighbor |
-| `0121399c` | `RegisterCPU__FUN_0121399c` | 24 | neighbor |
-| `012139b4` | `RegisterCPU__FUN_012139b4` | 208 | neighbor |
-| `01213a84` | `RegisterCPU__FUN_01213a84` | 376 | neighbor |
-| `01213c00` | `RegisterCPU__FUN_01213c00` | 376 | neighbor |
-| `01213d7c` | `RegisterCPU__FUN_01213d7c` | 24 | neighbor |
-| `01213d94` | `RegisterCPU__FUN_01213d94` | 216 | neighbor |
-| `01213e6c` | `RegisterCPU__FUN_01213e6c` | 24 | neighbor |
-| `01213e84` | `RegisterCPU__FUN_01213e84` | 208 | neighbor |
-| `01213f54` | `RegisterCPU__FUN_01213f54` | 376 | neighbor |
-| `012140d0` | `RegisterCPU__FUN_012140d0` | 376 | neighbor |
-| `0121424c` | `RegisterCPU__FUN_0121424c` | 24 | neighbor |
-| `01214264` | `RegisterCPU__FUN_01214264` | 216 | neighbor |
-| `0121433c` | `RegisterCPU__FUN_0121433c` | 24 | neighbor |
-| `01214354` | `RegisterCPU__FUN_01214354` | 208 | neighbor |
-| `01214424` | `RegisterCPU__FUN_01214424` | 376 | neighbor |
-| `012145a0` | `RegisterCPU__FUN_012145a0` | 376 | neighbor |
-| `0121471c` | `RegisterCPU__FUN_0121471c` | 24 | neighbor |
-| `01214734` | `RegisterCPU__FUN_01214734` | 216 | neighbor |
-| `0121480c` | `RegisterCPU__FUN_0121480c` | 24 | neighbor |
-| `01214824` | `RegisterCPU__FUN_01214824` | 208 | neighbor |
-| `012148f4` | `RegisterCPU__FUN_012148f4` | 376 | neighbor |
-| `01214a70` | `RegisterCPU__FUN_01214a70` | 376 | neighbor |
-| `01214bec` | `RegisterCPU__FUN_01214bec` | 24 | neighbor |
-| `01214c04` | `RegisterCPU__FUN_01214c04` | 216 | neighbor |
-| `01214cdc` | `RegisterCPU__FUN_01214cdc` | 24 | neighbor |
-| `01214cf4` | `RegisterCPU__FUN_01214cf4` | 216 | neighbor |
-| `01214dcc` | `RegisterCPU__FUN_01214dcc` | 24 | neighbor |
-| `01214de4` | `RegisterCPU__FUN_01214de4` | 208 | neighbor |
-| `01214eb4` | `RegisterCPU__FUN_01214eb4` | 376 | neighbor |
-| `01215030` | `RegisterCPU__FUN_01215030` | 376 | neighbor |
-| `012151ac` | `RegisterCPU__FUN_012151ac` | 24 | neighbor |
-| `012151c4` | `RegisterCPU__FUN_012151c4` | 216 | neighbor |
-| `0121529c` | `RegisterCPU__FUN_0121529c` | 24 | neighbor |
-| `012152b4` | `RegisterCPU__FUN_012152b4` | 216 | neighbor |
-| `0121538c` | `RegisterCPU__FUN_0121538c` | 24 | neighbor |
-| `012153a4` | `RegisterCPU__FUN_012153a4` | 56 | neighbor |
-| `012153dc` | `RegisterCPU__FUN_012153dc` | 304 | neighbor |
-| `01215510` | `RegisterCPU__FUN_01215510` | 304 | neighbor |
-| `01215644` | `RegisterCPU__FUN_01215644` | 68 | neighbor |
-| `01215688` | `RegisterCPU__FUN_01215688` | 68 | neighbor |
-| `012156cc` | `RegisterCPU__FUN_012156cc` | 80 | neighbor |
-| `0121571c` | `RegisterCPU__FUN_0121571c` | 208 | neighbor |
-| `012157ec` | `RegisterCPU__FUN_012157ec` | 376 | neighbor |
-| `01215968` | `RegisterCPU__FUN_01215968` | 376 | neighbor |
-| `01215ae4` | `RegisterCPU__FUN_01215ae4` | 24 | neighbor |
-| `01215afc` | `RegisterCPU__FUN_01215afc` | 216 | neighbor |
-| `01215bd4` | `RegisterCPU__FUN_01215bd4` | 24 | neighbor |
-| `01215bec` | `RegisterCPU__FUN_01215bec` | 216 | neighbor |
-| `01215cc4` | `RegisterCPU__FUN_01215cc4` | 24 | neighbor |
-| `01215cdc` | `RegisterCPU__FUN_01215cdc` | 208 | neighbor |
-| `01215dac` | `RegisterCPU__FUN_01215dac` | 376 | neighbor |
-| `01215f28` | `RegisterCPU__FUN_01215f28` | 376 | neighbor |
-| `012160a4` | `RegisterCPU__FUN_012160a4` | 24 | neighbor |
-| `012160bc` | `RegisterCPU__FUN_012160bc` | 216 | neighbor |
-| `01216194` | `RegisterCPU__FUN_01216194` | 24 | neighbor |
-| `012161ac` | `RegisterCPU__FUN_012161ac` | 216 | neighbor |
-| `01216284` | `RegisterCPU__FUN_01216284` | 24 | neighbor |
-| `0121629c` | `RegisterCPU__FUN_0121629c` | 208 | neighbor |
-| `0121636c` | `RegisterCPU__FUN_0121636c` | 376 | neighbor |
-| `012164e8` | `RegisterCPU__FUN_012164e8` | 376 | neighbor |
-| `01216664` | `RegisterCPU__FUN_01216664` | 24 | neighbor |
-| `0121667c` | `RegisterCPU__FUN_0121667c` | 216 | neighbor |
-| `01216754` | `RegisterCPU__FUN_01216754` | 24 | neighbor |
-| `0121676c` | `RegisterCPU__FUN_0121676c` | 208 | neighbor |
-| `0121683c` | `RegisterCPU__FUN_0121683c` | 376 | neighbor |
-| `012169b8` | `RegisterCPU__FUN_012169b8` | 376 | neighbor |
-| `01216b34` | `RegisterCPU__FUN_01216b34` | 24 | neighbor |
-| `01216b4c` | `RegisterCPU__FUN_01216b4c` | 216 | neighbor |
-| `01216c24` | `RegisterCPU__FUN_01216c24` | 24 | neighbor |
-| `01216c3c` | `RegisterCPU__FUN_01216c3c` | 116 | neighbor |
-| `01216cb0` | `RegisterCPU__FUN_01216cb0` | 304 | neighbor |
-| `01216de4` | `RegisterCPU__FUN_01216de4` | 304 | neighbor |
-| `01216f18` | `RegisterCPU__FUN_01216f18` | 112 | neighbor |
-| `01216f88` | `RegisterCPU__FUN_01216f88` | 32 | neighbor |
-| `01216fa8` | `RegisterCPU__FUN_01216fa8` | 132 | neighbor |
-| `0121702c` | `RegisterCPU__FUN_0121702c` | 384 | neighbor |
-| `012171ac` | `RegisterCPU__FUN_012171ac` | 128 | neighbor |
-| `0121722c` | `RegisterCPU__FUN_0121722c` | 56 | neighbor |
-| `01217264` | `RegisterCPU__FUN_01217264` | 304 | neighbor |
-| `01217398` | `RegisterCPU__FUN_01217398` | 304 | neighbor |
-| `012174cc` | `RegisterCPU__FUN_012174cc` | 68 | neighbor |
-| `01217510` | `RegisterCPU__FUN_01217510` | 68 | neighbor |
-| `01217554` | `RegisterCPU__FUN_01217554` | 80 | neighbor |
-| `012175a4` | `RegisterCPU__FUN_012175a4` | 116 | neighbor |
-| `01217618` | `RegisterCPU__FUN_01217618` | 304 | neighbor |
-| `0121774c` | `RegisterCPU__FUN_0121774c` | 304 | neighbor |
-| `01217880` | `RegisterCPU__FUN_01217880` | 112 | neighbor |
-| `012178f0` | `RegisterCPU__FUN_012178f0` | 132 | neighbor |
-| `01217974` | `RegisterCPU__FUN_01217974` | 128 | neighbor |
-| `012179f4` | `RegisterCPU__FUN_012179f4` | 56 | neighbor |
-| `01217a2c` | `RegisterCPU__FUN_01217a2c` | 304 | neighbor |
-| `01217b60` | `RegisterCPU__FUN_01217b60` | 304 | neighbor |
-| `01217c94` | `RegisterCPU__FUN_01217c94` | 68 | neighbor |
-| `01217cd8` | `RegisterCPU__FUN_01217cd8` | 68 | neighbor |
-| `01217d1c` | `RegisterCPU__FUN_01217d1c` | 80 | neighbor |
-| `01217d6c` | `RegisterCPU__FUN_01217d6c` | 208 | neighbor |
-| `01217e3c` | `RegisterCPU__FUN_01217e3c` | 376 | neighbor |
-| `01217fb8` | `RegisterCPU__FUN_01217fb8` | 376 | neighbor |
-| `01218134` | `RegisterCPU__FUN_01218134` | 24 | neighbor |
-| `0121814c` | `RegisterCPU__FUN_0121814c` | 216 | neighbor |
-| `01218224` | `RegisterCPU__FUN_01218224` | 24 | neighbor |
-| `0121823c` | `RegisterCPU__FUN_0121823c` | 216 | neighbor |
-| `01218314` | `RegisterCPU__FUN_01218314` | 24 | neighbor |
-| `0121832c` | `RegisterCPU__FUN_0121832c` | 208 | neighbor |
-| `012183fc` | `RegisterCPU__FUN_012183fc` | 376 | neighbor |
-| `01218578` | `RegisterCPU__FUN_01218578` | 376 | neighbor |
-| `012186f4` | `RegisterCPU__FUN_012186f4` | 24 | neighbor |
-| `0121870c` | `RegisterCPU__FUN_0121870c` | 216 | neighbor |
-| `012187e4` | `RegisterCPU__FUN_012187e4` | 24 | neighbor |
-| `012187fc` | `RegisterCPU__FUN_012187fc` | 216 | neighbor |
-| `012188d4` | `RegisterCPU__FUN_012188d4` | 24 | neighbor |
-| `012188ec` | `RegisterCPU__FUN_012188ec` | 56 | neighbor |
-| `01218924` | `RegisterCPU__FUN_01218924` | 304 | neighbor |
-| `01218a58` | `RegisterCPU__FUN_01218a58` | 304 | neighbor |
-| `01218b8c` | `RegisterCPU__FUN_01218b8c` | 68 | neighbor |
-| `01218bd0` | `RegisterCPU__FUN_01218bd0` | 68 | neighbor |
-| `01218c14` | `RegisterCPU__FUN_01218c14` | 80 | neighbor |
-| `01218c64` | `RegisterCPU__FUN_01218c64` | 56 | neighbor |
-| `01218c9c` | `RegisterCPU__FUN_01218c9c` | 304 | neighbor |
-| `01218dd0` | `RegisterCPU__FUN_01218dd0` | 304 | neighbor |
-| `01218f04` | `RegisterCPU__FUN_01218f04` | 68 | neighbor |
-| `01218f48` | `RegisterCPU__FUN_01218f48` | 68 | neighbor |
-| `01218f8c` | `RegisterCPU__FUN_01218f8c` | 80 | neighbor |
-| `01218fdc` | `RegisterCPU__FUN_01218fdc` | 208 | neighbor |
-| `012190ac` | `RegisterCPU__FUN_012190ac` | 376 | neighbor |
-| `01219228` | `RegisterCPU__FUN_01219228` | 376 | neighbor |
-| `012193a4` | `RegisterCPU__FUN_012193a4` | 24 | neighbor |
-| `012193bc` | `RegisterCPU__FUN_012193bc` | 216 | neighbor |
-| `01219494` | `RegisterCPU__FUN_01219494` | 24 | neighbor |
-| `012194ac` | `RegisterCPU__FUN_012194ac` | 216 | neighbor |
-| `01219584` | `RegisterCPU__FUN_01219584` | 24 | neighbor |
-| `0121959c` | `RegisterCPU__FUN_0121959c` | 208 | neighbor |
-| `0121966c` | `RegisterCPU__FUN_0121966c` | 376 | neighbor |
-| `012197e8` | `RegisterCPU__FUN_012197e8` | 376 | neighbor |
-| `01219964` | `RegisterCPU__FUN_01219964` | 24 | neighbor |
-| `0121997c` | `RegisterCPU__FUN_0121997c` | 216 | neighbor |
-| `01219a54` | `RegisterCPU__FUN_01219a54` | 24 | neighbor |
-| `01219a6c` | `RegisterCPU__FUN_01219a6c` | 216 | neighbor |
-| `01219b44` | `RegisterCPU__FUN_01219b44` | 24 | neighbor |
-| `01219b5c` | `RegisterCPU__FUN_01219b5c` | 56 | neighbor |
-| `01219b94` | `RegisterCPU__FUN_01219b94` | 304 | neighbor |
-| `01219cc8` | `RegisterCPU__FUN_01219cc8` | 304 | neighbor |
-| `01219dfc` | `RegisterCPU__FUN_01219dfc` | 68 | neighbor |
-| `01219e40` | `RegisterCPU__FUN_01219e40` | 68 | neighbor |
-| `01219e84` | `RegisterCPU__FUN_01219e84` | 80 | neighbor |
-| `01219ed4` | `RegisterCPU__FUN_01219ed4` | 68 | neighbor |
-| `01219f18` | `RegisterCPU__FUN_01219f18` | 376 | neighbor |
-| `0121a090` | `RegisterCPU__FUN_0121a090` | 80 | neighbor |
-| `0121a0e0` | `RegisterCPU__FUN_0121a0e0` | 80 | neighbor |
-| `0121a130` | `RegisterCPU__FUN_0121a130` | 208 | neighbor |
-| `0121a200` | `RegisterCPU__FUN_0121a200` | 376 | neighbor |
-| `0121a37c` | `RegisterCPU__FUN_0121a37c` | 376 | neighbor |
-| `0121a4f8` | `RegisterCPU__FUN_0121a4f8` | 24 | neighbor |
-| `0121a510` | `RegisterCPU__FUN_0121a510` | 216 | neighbor |
-| `0121a5e8` | `RegisterCPU__FUN_0121a5e8` | 24 | neighbor |
-| `0121a600` | `RegisterCPU__FUN_0121a600` | 208 | neighbor |
-| `0121a6d0` | `RegisterCPU__FUN_0121a6d0` | 376 | neighbor |
-| `0121a84c` | `RegisterCPU__FUN_0121a84c` | 376 | neighbor |
-| `0121a9c8` | `RegisterCPU__FUN_0121a9c8` | 24 | neighbor |
-| `0121a9e0` | `RegisterCPU__FUN_0121a9e0` | 216 | neighbor |
-| `0121aab8` | `RegisterCPU__FUN_0121aab8` | 24 | neighbor |
-| `0121aad0` | `RegisterCPU__FUN_0121aad0` | 208 | neighbor |
-| `0121aba0` | `RegisterCPU__FUN_0121aba0` | 376 | neighbor |
-| `0121ad1c` | `RegisterCPU__FUN_0121ad1c` | 376 | neighbor |
-| `0121ae98` | `RegisterCPU__FUN_0121ae98` | 24 | neighbor |
-| `0121aeb0` | `RegisterCPU__FUN_0121aeb0` | 216 | neighbor |
-| `0121af88` | `RegisterCPU__FUN_0121af88` | 24 | neighbor |
-| `0121afa0` | `RegisterCPU__FUN_0121afa0` | 208 | neighbor |
-| `0121b070` | `RegisterCPU__FUN_0121b070` | 376 | neighbor |
-| `0121b1ec` | `RegisterCPU__FUN_0121b1ec` | 376 | neighbor |
-| `0121b368` | `RegisterCPU__FUN_0121b368` | 24 | neighbor |
-| `0121b380` | `RegisterCPU__FUN_0121b380` | 216 | neighbor |
-| `0121b458` | `RegisterCPU__FUN_0121b458` | 24 | neighbor |
-| `0121b470` | `RegisterCPU__FUN_0121b470` | 208 | neighbor |
-| `0121b540` | `RegisterCPU__FUN_0121b540` | 376 | neighbor |
-| `0121b6bc` | `RegisterCPU__FUN_0121b6bc` | 376 | neighbor |
-| `0121b838` | `RegisterCPU__FUN_0121b838` | 24 | neighbor |
-| `0121b850` | `RegisterCPU__FUN_0121b850` | 216 | neighbor |
-| `0121b928` | `RegisterCPU__FUN_0121b928` | 24 | neighbor |
-| `0121b940` | `RegisterCPU__FUN_0121b940` | 208 | neighbor |
-| `0121ba10` | `RegisterCPU__FUN_0121ba10` | 376 | neighbor |
-| `0121bb8c` | `RegisterCPU__FUN_0121bb8c` | 376 | neighbor |
-| `0121bd08` | `RegisterCPU__FUN_0121bd08` | 24 | neighbor |
-| `0121bd20` | `RegisterCPU__FUN_0121bd20` | 216 | neighbor |
-| `0121bdf8` | `RegisterCPU__FUN_0121bdf8` | 24 | neighbor |
-| `0121be10` | `RegisterCPU__FUN_0121be10` | 208 | neighbor |
-| `0121bee0` | `RegisterCPU__FUN_0121bee0` | 376 | neighbor |
-| `0121c05c` | `RegisterCPU__FUN_0121c05c` | 376 | neighbor |
-| `0121c1d8` | `RegisterCPU__FUN_0121c1d8` | 24 | neighbor |
-| `0121c1f0` | `RegisterCPU__FUN_0121c1f0` | 216 | neighbor |
-| `0121c2c8` | `RegisterCPU__FUN_0121c2c8` | 24 | neighbor |
-| `0121c2e0` | `RegisterCPU__FUN_0121c2e0` | 208 | neighbor |
-| `0121c3b0` | `RegisterCPU__FUN_0121c3b0` | 376 | neighbor |
-| `0121c52c` | `RegisterCPU__FUN_0121c52c` | 376 | neighbor |
-| `0121c6a8` | `RegisterCPU__FUN_0121c6a8` | 24 | neighbor |
-| `0121c6c0` | `RegisterCPU__FUN_0121c6c0` | 216 | neighbor |
-| `0121c798` | `RegisterCPU__FUN_0121c798` | 24 | neighbor |
-| `0121c7b0` | `RegisterCPU__FUN_0121c7b0` | 208 | neighbor |
-| `0121c880` | `RegisterCPU__FUN_0121c880` | 376 | neighbor |
-| `0121c9fc` | `RegisterCPU__FUN_0121c9fc` | 376 | neighbor |
-| `0121cb78` | `RegisterCPU__FUN_0121cb78` | 24 | neighbor |
-| `0121cb90` | `RegisterCPU__FUN_0121cb90` | 216 | neighbor |
-| `0121cc68` | `RegisterCPU__FUN_0121cc68` | 24 | neighbor |
-| `0121cc80` | `RegisterCPU__FUN_0121cc80` | 208 | neighbor |
-| `0121cd50` | `RegisterCPU__FUN_0121cd50` | 376 | neighbor |
-| `0121cecc` | `RegisterCPU__FUN_0121cecc` | 376 | neighbor |
-| `0121d048` | `RegisterCPU__FUN_0121d048` | 24 | neighbor |
-| `0121d060` | `RegisterCPU__FUN_0121d060` | 216 | neighbor |
-| `0121d138` | `RegisterCPU__FUN_0121d138` | 24 | neighbor |
-| `0121d150` | `RegisterCPU__FUN_0121d150` | 56 | neighbor |
-| `0121d188` | `RegisterCPU__FUN_0121d188` | 304 | neighbor |
-| `0121d2bc` | `RegisterCPU__FUN_0121d2bc` | 304 | neighbor |
-| `0121d3f0` | `RegisterCPU__FUN_0121d3f0` | 68 | neighbor |
-| `0121d434` | `RegisterCPU__FUN_0121d434` | 68 | neighbor |
-| `0121d478` | `RegisterCPU__FUN_0121d478` | 80 | neighbor |
-| `0121d4c8` | `RegisterCPU__FUN_0121d4c8` | 208 | neighbor |
-| `0121d598` | `RegisterCPU__FUN_0121d598` | 376 | neighbor |
-| `0121d714` | `RegisterCPU__FUN_0121d714` | 376 | neighbor |
-| `0121d890` | `RegisterCPU__FUN_0121d890` | 24 | neighbor |
-| `0121d8a8` | `RegisterCPU__FUN_0121d8a8` | 216 | neighbor |
-| `0121d980` | `RegisterCPU__FUN_0121d980` | 24 | neighbor |
-
-## `third-party/boost/boost/boost/property_tree/detail/ptree_implementation.hpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00c13cb8` | `ptree_implementation__src_ptree_implementation__00c13cb8` | 344 | source |
-| `00c2e1b8` | `ptree_implementation__src_ptree_implementation__00c2e1b8` | 452 | source |
-
-## `third-party/boost/boost/boost/property_tree/json_parser/detail/parser.hpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00c2936c` | `parser__src_parser__00c2936c` | 288 | source |
-
-## `third-party/boost/boost/boost/uuid/detail/sha1.hpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `010063e4` | `sha1__src_sha1__010063e4` | 1108 | source |
 
 ## `third-party/glog/glog-0.3.4/src/logging.cc`
 
@@ -774,17 +365,13 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `014d94b4` | `EmptyTensor__src_EmptyTensor__014d94b4` | 128 | source |
 | `014d9534` | `EmptyTensor__src_EmptyTensor__014d9534` | 244 | source |
-| `014d963c` | `EmptyTensor__src_EmptyTensor__014d963c` | 624 | neighbor |
 | `014d99dc` | `EmptyTensor__src_EmptyTensor__014d99dc` | 248 | source |
 | `014d9b24` | `EmptyTensor__FUN_014d9b24` | 300 | neighbor |
-| `014d9d48` | `EmptyTensor__src_EmptyTensor__014d9d48` | 588 | source |
 | `014da0b0` | `EmptyTensor__FUN_014da0b0` | 104 | neighbor |
 | `014da118` | `EmptyTensor__FUN_014da118` | 152 | neighbor |
 | `014da1b0` | `EmptyTensor__FUN_014da1b0` | 212 | neighbor |
 | `014da284` | `EmptyTensor__FUN_014da284` | 160 | neighbor |
 | `014da324` | `EmptyTensor__FUN_014da324` | 180 | neighbor |
-| `014da3d8` | `EmptyTensor__FUN_014da3d8` | 28 | neighbor |
-| `014da3f4` | `EmptyTensor__FUN_014da3f4` | 12 | neighbor |
 | `014da400` | `EmptyTensor__FUN_014da400` | 208 | neighbor |
 | `014da558` | `EmptyTensor__src_EmptyTensor__014da558` | 44 | source |
 
@@ -803,42 +390,24 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `014defa4` | `FunctionalStorageImpl__src_FunctionalStorageImpl__014defa4` | 1172 | source |
 | `014df698` | `FunctionalStorageImpl__FUN_014df698` | 360 | neighbor |
-| `014df804` | `FunctionalStorageImpl__src_FunctionalStorageImpl__014df804` | 380 | source |
 
 ## `xplat/caffe2/aten/src/ATen/FunctionalTensorWrapper.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `014dfecc` | `FunctionalTensorWrapper__src_FunctionalTensorWrapper__014dfecc` | 492 | source |
-| `014e00b8` | `FunctionalTensorWrapper__FUN_014e00b8` | 284 | neighbor |
-| `014e0380` | `FunctionalTensorWrapper__src_TensorImpl__014e0380` | 596 | neighbor |
 | `014e0734` | `FunctionalTensorWrapper__FUN_014e0734` | 512 | neighbor |
 | `014e0980` | `FunctionalTensorWrapper__src_FunctionalTensorWrapper__014e0980` | 1264 | source |
 | `014e0e90` | `FunctionalTensorWrapper__FUN_014e0e90` | 16 | neighbor |
 | `014e0ea0` | `FunctionalTensorWrapper__src_FunctionalTensorWrapper__014e0ea0` | 868 | source |
 | `014e1220` | `FunctionalTensorWrapper__src_FunctionalTensorWrapper__014e1220` | 644 | source |
-| `014e1544` | `FunctionalTensorWrapper__FUN_014e1544` | 12 | neighbor |
-| `014e1550` | `FunctionalTensorWrapper__FUN_014e1550` | 8 | neighbor |
 | `014e1558` | `FunctionalTensorWrapper__src_TensorImpl__014e1558` | 660 | neighbor |
-| `014e18e4` | `FunctionalTensorWrapper__FUN_014e18e4` | 8 | neighbor |
 | `014e18ec` | `FunctionalTensorWrapper__src_TensorImpl__014e18ec` | 644 | neighbor |
-| `014e1c68` | `FunctionalTensorWrapper__src_TensorImpl__014e1c68` | 104 | neighbor |
-| `014e1cd0` | `FunctionalTensorWrapper__FUN_014e1cd0` | 60 | neighbor |
-| `014e1d0c` | `FunctionalTensorWrapper__FUN_014e1d0c` | 60 | neighbor |
-| `014e1d48` | `FunctionalTensorWrapper__FUN_014e1d48` | 40 | neighbor |
-| `014e1d70` | `FunctionalTensorWrapper__FUN_014e1d70` | 40 | neighbor |
-| `014e1d98` | `FunctionalTensorWrapper__FUN_014e1d98` | 72 | neighbor |
-| `014e1de0` | `FunctionalTensorWrapper__FUN_014e1de0` | 60 | neighbor |
-| `014e1e1c` | `FunctionalTensorWrapper__src_TensorImpl__014e1e1c` | 120 | neighbor |
-| `014e1e94` | `FunctionalTensorWrapper__FUN_014e1e94` | 200 | neighbor |
-| `014e1f5c` | `FunctionalTensorWrapper__FUN_014e1f5c` | 44 | neighbor |
 | `014e1f88` | `FunctionalTensorWrapper__FUN_014e1f88` | 72 | neighbor |
 | `014e1fd0` | `FunctionalTensorWrapper__FUN_014e1fd0` | 204 | neighbor |
-| `014e213c` | `FunctionalTensorWrapper__FUN_014e213c` | 696 | neighbor |
 | `014e2584` | `FunctionalTensorWrapper__src_IListRef__014e2584` | 896 | neighbor |
 | `014e2a60` | `FunctionalTensorWrapper__src_FunctionalTensorWrapper__014e2a60` | 140 | source |
 | `014e2aec` | `FunctionalTensorWrapper__src_IListRef__014e2aec` | 968 | neighbor |
-| `014e3008` | `FunctionalTensorWrapper__FUN_014e3008` | 692 | neighbor |
 | `014e343c` | `FunctionalTensorWrapper__FUN_014e343c` | 76 | neighbor |
 | `014e3488` | `FunctionalTensorWrapper__src_IListRef__014e3488` | 388 | neighbor |
 | `014e360c` | `FunctionalTensorWrapper__FUN_014e360c` | 392 | neighbor |
@@ -858,39 +427,21 @@ Grouped by the source path a function's strings name. A function that names seve
 | `014e64dc` | `FunctionalizeFallbackKernel__src_FunctionalizeFallbackKernel__014e64dc` | 240 | source |
 | `014e6668` | `FunctionalizeFallbackKernel__src_FunctionalizeFallbackKernel__014e6668` | 240 | source |
 | `014e67f4` | `FunctionalizeFallbackKernel__src_TensorImpl__014e67f4` | 940 | neighbor |
-| `014e6cd8` | `FunctionalizeFallbackKernel__src_FunctionalizeFallbackKernel__014e6cd8` | 2288 | source |
 | `014e7a08` | `FunctionalizeFallbackKernel__FUN_014e7a08` | 256 | neighbor |
 | `014e7ba8` | `FunctionalizeFallbackKernel__src_FunctionalizeFallbackKernel__014e7ba8` | 4464 | source |
-| `014e9154` | `FunctionalizeFallbackKernel__FUN_014e9154` | 800 | neighbor |
 | `014e949c` | `FunctionalizeFallbackKernel__FUN_014e949c` | 32 | neighbor |
 | `014e94bc` | `FunctionalizeFallbackKernel__FUN_014e94bc` | 192 | neighbor |
 | `014e9608` | `FunctionalizeFallbackKernel__FUN_014e9608` | 200 | neighbor |
-| `014e96f0` | `FunctionalizeFallbackKernel__FUN_014e96f0` | 36 | neighbor |
-| `014e9714` | `FunctionalizeFallbackKernel__FUN_014e9714` | 48 | neighbor |
-| `014e9744` | `FunctionalizeFallbackKernel__FUN_014e9744` | 68 | neighbor |
-| `014e979c` | `FunctionalizeFallbackKernel__FUN_014e979c` | 40 | neighbor |
 | `014e97c4` | `FunctionalizeFallbackKernel__FUN_014e97c4` | 36 | neighbor |
 | `014e9cc0` | `FunctionalizeFallbackKernel__FUN_014e9cc0` | 72 | neighbor |
 | `014e9d08` | `FunctionalizeFallbackKernel__FUN_014e9d08` | 12 | neighbor |
-| `014e9d14` | `FunctionalizeFallbackKernel__FUN_014e9d14` | 36 | neighbor |
-| `014e9d38` | `FunctionalizeFallbackKernel__FUN_014e9d38` | 48 | neighbor |
-| `014e9d68` | `FunctionalizeFallbackKernel__FUN_014e9d68` | 60 | neighbor |
-| `014e9db8` | `FunctionalizeFallbackKernel__FUN_014e9db8` | 28 | neighbor |
 | `014e9dd4` | `FunctionalizeFallbackKernel__FUN_014e9dd4` | 24 | neighbor |
 | `014e9dec` | `FunctionalizeFallbackKernel__FUN_014e9dec` | 36 | neighbor |
 | `014ea0c0` | `FunctionalizeFallbackKernel__FUN_014ea0c0` | 72 | neighbor |
 | `014ea108` | `FunctionalizeFallbackKernel__FUN_014ea108` | 12 | neighbor |
-| `014ea114` | `FunctionalizeFallbackKernel__FUN_014ea114` | 36 | neighbor |
-| `014ea138` | `FunctionalizeFallbackKernel__FUN_014ea138` | 48 | neighbor |
-| `014ea168` | `FunctionalizeFallbackKernel__FUN_014ea168` | 296 | neighbor |
-| `014ea2b8` | `FunctionalizeFallbackKernel__FUN_014ea2b8` | 292 | neighbor |
 | `014ea3fc` | `FunctionalizeFallbackKernel__FUN_014ea3fc` | 24 | neighbor |
 | `014ea414` | `FunctionalizeFallbackKernel__FUN_014ea414` | 72 | neighbor |
 | `014ea45c` | `FunctionalizeFallbackKernel__FUN_014ea45c` | 12 | neighbor |
-| `014ea468` | `FunctionalizeFallbackKernel__FUN_014ea468` | 36 | neighbor |
-| `014ea48c` | `FunctionalizeFallbackKernel__FUN_014ea48c` | 48 | neighbor |
-| `014ea4bc` | `FunctionalizeFallbackKernel__FUN_014ea4bc` | 296 | neighbor |
-| `014ea60c` | `FunctionalizeFallbackKernel__FUN_014ea60c` | 292 | neighbor |
 | `014ea750` | `FunctionalizeFallbackKernel__FUN_014ea750` | 108 | neighbor |
 | `014ea7bc` | `FunctionalizeFallbackKernel__FUN_014ea7bc` | 72 | neighbor |
 | `014ea804` | `FunctionalizeFallbackKernel__FUN_014ea804` | 12 | neighbor |
@@ -929,15 +480,8 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `015357c0` | `ParallelNative__src_ParallelNative__015357c0` | 988 | source |
 | `01535cbc` | `ParallelNative__src_ParallelNative__01535cbc` | 60 | source |
 | `01535cf8` | `ParallelNative__src_ParallelNative__01535cf8` | 152 | source |
-
-## `xplat/caffe2/aten/src/ATen/ParallelThreadPoolNative.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `01536730` | `ParallelThreadPoolNative__src_ParallelThreadPoolNative__01536730` | 292 | source |
 
 ## `xplat/caffe2/aten/src/ATen/ScalarOps.cpp`
 
@@ -949,23 +493,20 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `01538498` | `SparseCsrTensorImpl__src_SparseCsrTensorImpl__01538498` | 1492 | source |
 | `01538c50` | `SparseCsrTensorImpl__FUN_01538c50` | 12 | neighbor |
 | `01538c5c` | `SparseCsrTensorImpl__src_SparseCsrTensorImpl__01538c5c` | 1460 | source |
-| `0153921c` | `SparseCsrTensorImpl__src_SparseCsrTensorImpl__0153921c` | 36 | source |
+| `0153921c` | `SparseCsrTensorImpl__at::SparseCsrTensorImpl::vfunction10` | 36 | source |
 | `01539240` | `SparseCsrTensorImpl__src_SparseCsrTensorImpl__01539240` | 36 | source |
 | `01539264` | `SparseCsrTensorImpl__src_SparseCsrTensorImpl__01539264` | 36 | source |
 | `01539288` | `SparseCsrTensorImpl__src_SparseCsrTensorImpl__01539288` | 36 | source |
 | `015392ac` | `SparseCsrTensorImpl__src_SparseCsrTensorImpl__015392ac` | 36 | source |
-| `015392d0` | `SparseCsrTensorImpl__src_SparseCsrTensorImpl__015392d0` | 36 | source |
+| `015392d0` | `SparseCsrTensorImpl__at::SparseCsrTensorImpl::vfunction4` | 36 | source |
 
 ## `xplat/caffe2/aten/src/ATen/SparseTensorImpl.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `01539b9c` | `c10::toFunctionalityKey` | 904 | tag |
-| `0153a040` | `SparseTensorImpl__src_SparseTensorImpl__0153a040` | 1128 | source |
-| `0153a5bc` | `SparseTensorImpl__FUN_0153a5bc` | 268 | neighbor |
 | `0153a6d0` | `SparseTensorImpl__src_SparseTensorImpl__0153a6d0` | 36 | source |
 | `0153a6f4` | `SparseTensorImpl__src_SparseTensorImpl__0153a6f4` | 36 | source |
 | `0153a718` | `SparseTensorImpl__src_SparseTensorImpl__0153a718` | 36 | source |
@@ -1029,7 +570,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `015460f8` | `class_type__src_class_type__015460f8` | 264 | source |
 | `01546200` | `class_type__FUN_01546200` | 860 | neighbor |
 | `015468fc` | `class_type__src_class_type__015468fc` | 700 | source |
-| `01546c64` | `class_type__FUN_01546c64` | 1632 | neighbor |
 | `0154736c` | `class_type__src_class_type__0154736c` | 684 | source |
 | `01547618` | `class_type__src_class_type__01547618` | 320 | source |
 | `015477a0` | `class_type__src_class_type__015477a0` | 268 | source |
@@ -1060,17 +600,13 @@ Grouped by the source path a function's strings name. A function that names seve
 | `014d5608` | `Dispatcher__FUN_014d5608` | 348 | neighbor |
 | `014d57d0` | `Dispatcher__FUN_014d57d0` | 152 | neighbor |
 | `014d587c` | `Dispatcher__src_Dispatcher__014d587c` | 1012 | source |
-| `014d5d7c` | `Dispatcher__src_Dispatcher__014d5d7c` | 252 | source |
 | `014d5ea4` | `Dispatcher__FUN_014d5ea4` | 496 | neighbor |
 | `014d6098` | `Dispatcher__FUN_014d6098` | 532 | neighbor |
 | `014d62b0` | `Dispatcher__FUN_014d62b0` | 228 | neighbor |
-| `014d63a8` | `Dispatcher__src_Dispatcher__014d63a8` | 492 | source |
 | `014d663c` | `Dispatcher__FUN_014d663c` | 132 | neighbor |
 | `014d66e0` | `Dispatcher__src_Dispatcher__014d66e0` | 352 | source |
 | `014d6858` | `Dispatcher__FUN_014d6858` | 304 | neighbor |
-| `014d699c` | `Dispatcher__FUN_014d699c` | 564 | neighbor |
 | `014d6ce0` | `Dispatcher__src_Dispatcher__014d6ce0` | 212 | source |
-| `014d6dc8` | `Dispatcher__src_Dispatcher__014d6dc8` | 600 | source |
 
 ## `xplat/caffe2/aten/src/ATen/core/dispatch/OperatorEntry.cpp`
 
@@ -1095,17 +631,9 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `0154bfc8` | `dynamic_type__src_dynamic_type__0154bfc8` | 408 | source |
-| `0154c208` | `dynamic_type__FUN_0154c208` | 308 | neighbor |
-| `0154c33c` | `dynamic_type__FUN_0154c33c` | 24 | neighbor |
-| `0154c354` | `dynamic_type__FUN_0154c354` | 456 | neighbor |
-| `0154c530` | `dynamic_type__FUN_0154c530` | 80 | neighbor |
-| `0154c580` | `dynamic_type__FUN_0154c580` | 248 | neighbor |
-| `0154c694` | `dynamic_type__src_dynamic_type__0154c694` | 644 | source |
 | `0154c948` | `dynamic_type__FUN_0154c948` | 292 | neighbor |
-| `0154ca6c` | `dynamic_type__FUN_0154ca6c` | 112 | neighbor |
-| `0154cb18` | `dynamic_type__FUN_0154cb18` | 588 | neighbor |
-| `0154cda4` | `dynamic_type__src_dynamic_type__0154cda4` | 140 | source |
-| `0154ce30` | `dynamic_type__src_dynamic_type__0154ce30` | 80 | source |
+| `0154cda4` | `dynamic_type__c10::DynamicType::vfunction14` | 140 | source |
+| `0154ce30` | `dynamic_type__c10::DynamicType::vfunction15` | 80 | source |
 
 ## `xplat/caffe2/aten/src/ATen/core/ivalue.cpp`
 
@@ -1114,7 +642,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0155f02c` | `ivalue__src_ivalue__0155f02c` | 408 | source |
 | `0155f1c4` | `ivalue__src_ivalue__0155f1c4` | 288 | source |
 | `0155f3a0` | `ivalue__src_ivalue__0155f3a0` | 48 | source |
-| `0155f3d0` | `ivalue__FUN_0155f3d0` | 160 | neighbor |
 | `0155f470` | `ivalue__FUN_0155f470` | 384 | neighbor |
 | `0155f654` | `ivalue__FUN_0155f654` | 288 | neighbor |
 | `0155f830` | `ivalue__src_ivalue__0155f830` | 1520 | source |
@@ -1131,7 +658,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `01562d20` | `ivalue__FUN_01562d20` | 376 | neighbor |
 | `01562ee4` | `ivalue__FUN_01562ee4` | 240 | neighbor |
 | `01562fd4` | `ivalue__src_ivalue_inl__01562fd4` | 656 | neighbor |
-| `015633c4` | `ivalue__src_ivalue__015633c4` | 3116 | source |
 | `01564498` | `ivalue__FUN_01564498` | 568 | neighbor |
 | `01564788` | `ivalue__src_ivalue_inl__01564788` | 228 | neighbor |
 | `015648d8` | `ivalue__FUN_015648d8` | 124 | neighbor |
@@ -1161,19 +687,7 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `015805e8` | `type__src_type__015805e8` | 3028 | source |
-| `0158167c` | `type__src_type__0158167c` | 2800 | source |
 | `01582624` | `type__FUN_01582624` | 216 | neighbor |
-| `0158271c` | `type__FUN_0158271c` | 24 | neighbor |
-| `01582734` | `type__FUN_01582734` | 392 | neighbor |
-| `01582908` | `type__FUN_01582908` | 356 | neighbor |
-| `01582ac0` | `type__src_type__01582ac0` | 664 | source |
-
-## `xplat/caffe2/aten/src/ATen/core/union_type.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `0158a1ac` | `union_type__src_union_type__0158a1ac` | 708 | source |
 
 ## `xplat/caffe2/aten/src/ATen/metal/Context.cpp`
 
@@ -1187,12 +701,6 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `014d4ba4` | `DispatchStub__src_DispatchStub__014d4ba4` | 192 | source |
 | `014d4c94` | `DispatchStub__src_DispatchStub__014d4c94` | 232 | source |
-
-## `xplat/caffe2/aten/src/ATen/native/cpu/AdaptiveAvgPoolKernel.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `014ccf78` | `AdaptiveAvgPoolKernel__src_AdaptiveAvgPoolKernel__014ccf78` | 8756 | source |
 
 ## `xplat/caffe2/aten/src/ATen/native/mkldnn/Matmul.cpp`
 
@@ -1217,7 +725,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `0156afac` | `record_function__src_record_function__0156afac` | 896 | source |
-| `0156b388` | `record_function__FUN_0156b388` | 616 | neighbor |
 | `0156b790` | `record_function__FUN_0156b790` | 24 | neighbor |
 | `0156b7a8` | `record_function__FUN_0156b7a8` | 64 | neighbor |
 | `0156b7e8` | `record_function__FUN_0156b7e8` | 112 | neighbor |
@@ -1229,8 +736,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0156c2f4` | `record_function__FUN_0156c2f4` | 328 | neighbor |
 | `0156c4a8` | `record_function__FUN_0156c4a8` | 84 | neighbor |
 | `0156c4fc` | `record_function__FUN_0156c4fc` | 136 | neighbor |
-| `0156c584` | `record_function__FUN_0156c584` | 436 | neighbor |
-| `0156c768` | `record_function__FUN_0156c768` | 24 | neighbor |
 | `0156c780` | `record_function__FUN_0156c780` | 304 | neighbor |
 | `0156c8b0` | `record_function__FUN_0156c8b0` | 44 | neighbor |
 | `0156c8dc` | `record_function__FUN_0156c8dc` | 160 | neighbor |
@@ -1304,15 +809,11 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `01835bc4` | `TensorImpl__src_TensorImpl__01835bc4` | 88 | source |
 | `01835c1c` | `TensorImpl__src_TensorImpl__01835c1c` | 212 | source |
-| `01835cf0` | `TensorImpl__src_TensorImpl__01835cf0` | 544 | source |
 | `01835f5c` | `TensorImpl__FUN_01835f5c` | 24 | neighbor |
 | `01835f74` | `TensorImpl__FUN_01835f74` | 128 | neighbor |
 | `01835ff8` | `TensorImpl__FUN_01835ff8` | 100 | neighbor |
 | `0183605c` | `TensorImpl__FUN_0183605c` | 128 | neighbor |
-| `018360e0` | `TensorImpl__FUN_018360e0` | 24 | neighbor |
 | `018360f8` | `TensorImpl__FUN_018360f8` | 24 | neighbor |
-| `01836110` | `TensorImpl__src_TensorImpl__01836110` | 628 | source |
-| `01836584` | `TensorImpl__FUN_01836584` | 200 | neighbor |
 | `018366dc` | `TensorImpl__FUN_018366dc` | 160 | neighbor |
 | `018367fc` | `TensorImpl__FUN_018367fc` | 340 | neighbor |
 | `01836950` | `TensorImpl__FUN_01836950` | 212 | neighbor |
@@ -1324,39 +825,18 @@ Grouped by the source path a function's strings name. A function that names seve
 | `01836fc8` | `TensorImpl__FUN_01836fc8` | 136 | neighbor |
 | `01837050` | `TensorImpl__FUN_01837050` | 452 | neighbor |
 | `0183723c` | `TensorImpl__FUN_0183723c` | 412 | neighbor |
-| `01837400` | `TensorImpl__src_TensorImpl__01837400` | 280 | source |
-| `0183751c` | `TensorImpl__src_TensorImpl__0183751c` | 168 | source |
+| `01837400` | `TensorImpl__c10::TensorImpl::vfunction3` | 280 | source |
 | `0183760c` | `TensorImpl__src_TensorImpl__0183760c` | 176 | source |
-| `018376c8` | `TensorImpl__src_TensorImpl__018376c8` | 272 | neighbor |
-| `018377d8` | `TensorImpl__src_TensorImpl__018377d8` | 260 | neighbor |
-| `018378dc` | `TensorImpl__src_TensorImpl__018378dc` | 152 | neighbor |
-| `01837974` | `TensorImpl__src_TensorImpl__01837974` | 180 | neighbor |
-| `01837a28` | `TensorImpl__src_TensorImpl__01837a28` | 168 | neighbor |
-| `01837ad0` | `TensorImpl__src_TensorImpl__01837ad0` | 172 | neighbor |
-| `01837b7c` | `TensorImpl__src_TensorImpl__01837b7c` | 176 | neighbor |
-| `01837c2c` | `TensorImpl__src_TensorImpl__01837c2c` | 120 | neighbor |
-| `01837ca4` | `TensorImpl__src_TensorImpl__01837ca4` | 188 | neighbor |
-| `01837d60` | `TensorImpl__src_TensorImpl__01837d60` | 140 | neighbor |
-| `01837dec` | `TensorImpl__src_TensorImpl__01837dec` | 180 | neighbor |
-| `01837ea0` | `TensorImpl__src_TensorImpl__01837ea0` | 140 | source |
-| `01837f48` | `TensorImpl__src_TensorImpl__01837f48` | 180 | neighbor |
-| `01837ffc` | `TensorImpl__src_TensorImpl__01837ffc` | 172 | neighbor |
+| `01837ea0` | `TensorImpl__c10::TensorImpl::vfunction15` | 140 | source |
 | `018380a8` | `TensorImpl__src_TensorImpl__018380a8` | 240 | source |
 
 ## `xplat/caffe2/c10/core/UndefinedTensorImpl.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `0183cde4` | `UndefinedTensorImpl__src_UndefinedTensorImpl__0183cde4` | 36 | source |
-| `0183ce08` | `UndefinedTensorImpl__src_UndefinedTensorImpl__0183ce08` | 36 | source |
-| `0183ce2c` | `UndefinedTensorImpl__src_UndefinedTensorImpl__0183ce2c` | 36 | source |
-
-## `xplat/caffe2/c10/core/WrapDimMinimal.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `0183cf00` | `WrapDimMinimal__src_WrapDimMinimal__0183cf00` | 576 | source |
-| `0183d1b0` | `WrapDimMinimal__src_WrapDimMinimal__0183d1b0` | 676 | source |
+| `0183cde4` | `UndefinedTensorImpl__c10::UndefinedTensorImpl::vfunction10` | 36 | source |
+| `0183ce08` | `UndefinedTensorImpl__c10::UndefinedTensorImpl::vfunction17` | 36 | source |
+| `0183ce2c` | `UndefinedTensorImpl__c10::UndefinedTensorImpl::vfunction26` | 36 | source |
 
 ## `xplat/caffe2/c10/core/impl/SizesAndStrides.cpp`
 
@@ -1386,12 +866,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0182f348` | `CPUProfilingAllocator__src_CPUProfilingAllocator__0182f348` | 348 | source |
 | `0182f4a4` | `CPUProfilingAllocator__src_CPUProfilingAllocator__0182f4a4` | 416 | source |
 
-## `xplat/caffe2/c10/util/Logging.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `01833ff4` | `Logging__src_Logging__01833ff4` | 452 | source |
-
 ## `xplat/caffe2/c10/util/typeid.cpp`
 
 | Address | Suggested name | Size | Basis |
@@ -1403,9 +877,7 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `015ae33c` | `file_adapter__src_file_adapter__015ae33c` | 224 | source |
-| `015ae468` | `file_adapter__FUN_015ae468` | 460 | neighbor |
-| `015ae698` | `file_adapter__src_file_adapter__015ae698` | 248 | source |
-| `015ae7fc` | `file_adapter__src_file_adapter__015ae7fc` | 196 | source |
+| `015ae7fc` | `file_adapter__caffe2::serialize::FileAdapter::vfunction2` | 196 | source |
 
 ## `xplat/caffe2/caffe2/serialize/inline_container.cc`
 
@@ -1417,9 +889,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `015af910` | `inline_container__src_inline_container__015af910` | 284 | source |
 | `015afa34` | `inline_container__FUN_015afa34` | 288 | neighbor |
 | `015afb90` | `inline_container__FUN_015afb90` | 304 | neighbor |
-| `015afd3c` | `inline_container__FUN_015afd3c` | 480 | neighbor |
-| `015aff80` | `inline_container__FUN_015aff80` | 304 | neighbor |
-| `015b0110` | `inline_container__FUN_015b0110` | 440 | neighbor |
 | `015b032c` | `inline_container__src_inline_container__015b032c` | 528 | source |
 
 ## `xplat/caffe2/caffe2/serialize/istream_adapter.cc`
@@ -1476,7 +945,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0106e264` | `dpe_operators__FUN_0106e264` | 252 | neighbor |
 | `0106e420` | `dpe_operators__FUN_0106e420` | 184 | neighbor |
 | `0106e4ec` | `dpe_operators__FUN_0106e4ec` | 204 | neighbor |
-| `0106e5d4` | `dpe_operators__FUN_0106e5d4` | 2124 | neighbor |
 | `0106ee70` | `dpe_operators__FUN_0106ee70` | 12 | neighbor |
 | `0106ee7c` | `dpe_operators__FUN_0106ee7c` | 212 | neighbor |
 | `0106efdc` | `dpe_operators__FUN_0106efdc` | 304 | neighbor |
@@ -1557,12 +1025,6 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `0147f4bc` | `roi_align_cpu__src_cpu__0147f4bc` | 1928 | source |
 
-## `xplat/caffe2/torch/csrc/autograd/autograd_meta.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `014a6018` | `SymInt::check_range` | 3936 | tag |
-
 ## `xplat/caffe2/torch/csrc/autograd/forward_grad.cpp`
 
 | Address | Suggested name | Size | Basis |
@@ -1605,30 +1067,20 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `0141519c` | `mobile::serialization` | 1412 | tag |
 | `01415a98` | `flatbuffer_loader__src_flatbuffer_loader__01415a98` | 1896 | source |
 | `014162dc` | `flatbuffer_loader__FUN_014162dc` | 184 | neighbor |
 | `01416394` | `flatbuffer_loader__FUN_01416394` | 328 | neighbor |
-| `014164dc` | `flatbuffer_loader__FUN_014164dc` | 780 | neighbor |
 | `01416828` | `flatbuffer_loader__FUN_01416828` | 136 | neighbor |
-| `014168b0` | `flatbuffer_loader__src_flatbuffer_loader__014168b0` | 800 | source |
 | `01416c78` | `flatbuffer_loader__FUN_01416c78` | 428 | neighbor |
 | `01416e44` | `flatbuffer_loader__FUN_01416e44` | 428 | neighbor |
-| `01417010` | `flatbuffer_loader__FUN_01417010` | 584 | neighbor |
-| `014172f4` | `flatbuffer_loader__src_flatbuffer_loader__014172f4` | 740 | source |
 | `014177a8` | `flatbuffer_loader__src_flatbuffer_loader__014177a8` | 1292 | source |
 | `01417dd4` | `flatbuffer_loader__src_flatbuffer_loader__01417dd4` | 4100 | source |
 | `01419648` | `flatbuffer_loader__src_flatbuffer_loader__01419648` | 956 | source |
 | `01419b28` | `flatbuffer_loader__src_flatbuffer_loader__01419b28` | 1544 | source |
-| `0141a324` | `flatbuffer_loader__FUN_0141a324` | 20 | neighbor |
-| `0141a338` | `flatbuffer_loader__FUN_0141a338` | 40 | neighbor |
 | `0141a360` | `flatbuffer_loader__FUN_0141a360` | 120 | neighbor |
-| `0141a3d8` | `flatbuffer_loader__FUN_0141a3d8` | 20 | neighbor |
-| `0141a3ec` | `flatbuffer_loader__FUN_0141a3ec` | 40 | neighbor |
 | `0141a414` | `flatbuffer_loader__FUN_0141a414` | 8 | neighbor |
 | `0141a41c` | `flatbuffer_loader__FUN_0141a41c` | 344 | neighbor |
 | `0141a574` | `flatbuffer_loader__FUN_0141a574` | 196 | neighbor |
-| `0141a638` | `flatbuffer_loader__src_flatbuffer_loader__0141a638` | 3068 | source |
 | `0141b614` | `flatbuffer_loader__FUN_0141b614` | 4 | neighbor |
 | `0141b618` | `flatbuffer_loader__FUN_0141b618` | 404 | neighbor |
 | `0141b864` | `flatbuffer_loader__FUN_0141b864` | 592 | neighbor |
@@ -1647,12 +1099,8 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0141e044` | `flatbuffer_loader__FUN_0141e044` | 828 | neighbor |
 | `0141e380` | `flatbuffer_loader__FUN_0141e380` | 592 | neighbor |
 | `0141e5e4` | `flatbuffer_loader__FUN_0141e5e4` | 240 | neighbor |
-| `0141e748` | `flatbuffer_loader__FUN_0141e748` | 268 | neighbor |
 | `0141ea14` | `flatbuffer_loader__FUN_0141ea14` | 264 | neighbor |
 | `0141eb1c` | `flatbuffer_loader__FUN_0141eb1c` | 600 | neighbor |
-| `0141ed88` | `flatbuffer_loader__FUN_0141ed88` | 268 | neighbor |
-| `0141eed4` | `flatbuffer_loader__FUN_0141eed4` | 288 | neighbor |
-| `0141eff8` | `flatbuffer_loader__FUN_0141eff8` | 292 | neighbor |
 | `0141f120` | `flatbuffer_loader__src_flatbuffer_loader__0141f120` | 3128 | source |
 | `0142012c` | `flatbuffer_loader__FUN_0142012c` | 176 | neighbor |
 | `014202d4` | `flatbuffer_loader__FUN_014202d4` | 412 | neighbor |
@@ -1669,23 +1117,14 @@ Grouped by the source path a function's strings name. A function that names seve
 | `01482110` | `function__FUN_01482110` | 192 | neighbor |
 | `014821f8` | `function__FUN_014821f8` | 148 | neighbor |
 | `014822d8` | `function__src_function__014822d8` | 880 | source |
-| `0148272c` | `function__src_function__0148272c` | 1368 | source |
 | `01482dec` | `function__FUN_01482dec` | 192 | neighbor |
 | `01482eac` | `function__FUN_01482eac` | 112 | neighbor |
 | `01482f1c` | `function__FUN_01482f1c` | 56 | neighbor |
 | `01482f54` | `function__FUN_01482f54` | 8 | neighbor |
-| `01482f5c` | `function__FUN_01482f5c` | 196 | neighbor |
 | `01483020` | `function__FUN_01483020` | 8 | neighbor |
-| `01483028` | `function__FUN_01483028` | 384 | neighbor |
 | `014832c0` | `function__src_function_schema_inl__014832c0` | 924 | neighbor |
 | `014836f4` | `function__FUN_014836f4` | 292 | neighbor |
-| `0148381c` | `function__FUN_0148381c` | 36 | neighbor |
-| `01483840` | `function__FUN_01483840` | 56 | neighbor |
-| `01483878` | `function__src_function__01483878` | 1260 | source |
 | `01483ed4` | `function__FUN_01483ed4` | 84 | neighbor |
-| `01483f28` | `function__FUN_01483f28` | 236 | neighbor |
-| `01484014` | `function__FUN_01484014` | 16 | neighbor |
-| `01484024` | `function__FUN_01484024` | 24 | neighbor |
 | `0148403c` | `function__FUN_0148403c` | 560 | neighbor |
 | `01484280` | `function__FUN_01484280` | 648 | neighbor |
 | `0148450c` | `function__src_function_schema_inl__0148450c` | 192 | neighbor |
@@ -1696,7 +1135,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `01484d44` | `function__FUN_01484d44` | 468 | neighbor |
 | `01484f7c` | `function__FUN_01484f7c` | 436 | neighbor |
 | `01485190` | `function__FUN_01485190` | 1084 | neighbor |
-| `01485640` | `function__src_ivalue__01485640` | 1892 | neighbor |
 | `01485f24` | `function__FUN_01485f24` | 600 | neighbor |
 | `0148617c` | `function__FUN_0148617c` | 640 | neighbor |
 | `014863fc` | `function__FUN_014863fc` | 276 | neighbor |
@@ -1704,17 +1142,9 @@ Grouped by the source path a function's strings name. A function that names seve
 | `01486728` | `function__FUN_01486728` | 696 | neighbor |
 | `014869e4` | `function__FUN_014869e4` | 368 | neighbor |
 | `01486b5c` | `function__FUN_01486b5c` | 452 | neighbor |
-| `01486d20` | `function__FUN_01486d20` | 76 | neighbor |
-| `01486d6c` | `function__FUN_01486d6c` | 104 | neighbor |
-| `01486dd4` | `function__FUN_01486dd4` | 80 | neighbor |
-| `01486e24` | `function__FUN_01486e24` | 56 | neighbor |
 | `01486e5c` | `function__FUN_01486e5c` | 284 | neighbor |
 | `01486fb4` | `function__FUN_01486fb4` | 72 | neighbor |
 | `01486ffc` | `function__FUN_01486ffc` | 12 | neighbor |
-| `01487008` | `function__FUN_01487008` | 32 | neighbor |
-| `01487028` | `function__FUN_01487028` | 48 | neighbor |
-| `01487058` | `function__FUN_01487058` | 56 | neighbor |
-| `01487090` | `function__FUN_01487090` | 36 | neighbor |
 | `014870b4` | `function__FUN_014870b4` | 20 | neighbor |
 | `014870c8` | `function__FUN_014870c8` | 36 | neighbor |
 | `014870ec` | `function__FUN_014870ec` | 88 | neighbor |
@@ -1722,29 +1152,19 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0148718c` | `function__FUN_0148718c` | 12 | neighbor |
 | `01487198` | `function__FUN_01487198` | 180 | neighbor |
 | `0148724c` | `function__src_ivalue_inl__0148724c` | 440 | neighbor |
-| `01487458` | `function__FUN_01487458` | 64 | neighbor |
-| `01487498` | `function__FUN_01487498` | 76 | neighbor |
-| `014874e4` | `function__FUN_014874e4` | 128 | neighbor |
-| `01487578` | `function__FUN_01487578` | 116 | neighbor |
 | `014875ec` | `function__FUN_014875ec` | 64 | neighbor |
-| `0148762c` | `function__src_function__0148762c` | 1448 | source |
 
 ## `xplat/caffe2/torch/csrc/jit/mobile/import.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `01424560` | `import__src_import__01424560` | 360 | source |
-| `01424728` | `import__FUN_01424728` | 1248 | neighbor |
-| `01424e84` | `import__FUN_01424e84` | 744 | neighbor |
 | `014251c0` | `import__FUN_014251c0` | 288 | neighbor |
-| `01425324` | `import__FUN_01425324` | 176 | neighbor |
 | `01425420` | `import__FUN_01425420` | 288 | neighbor |
 | `01425544` | `import__FUN_01425544` | 428 | neighbor |
 | `01425750` | `import__FUN_01425750` | 820 | neighbor |
 | `01425ad4` | `import__src_file_format__01425ad4` | 336 | neighbor |
 | `01425ca4` | `import__FUN_01425ca4` | 28 | neighbor |
 | `01425cc4` | `import__FUN_01425cc4` | 72 | neighbor |
-| `01425d0c` | `caffe2::serialize` | 7304 | tag |
 
 ## `xplat/caffe2/torch/csrc/jit/mobile/interpreter.cpp`
 
@@ -1770,7 +1190,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `01440b0c` | `parse_bytecode__src_parse_bytecode__01440b0c` | 608 | source |
 | `01440e1c` | `parse_bytecode__FUN_01440e1c` | 196 | neighbor |
 | `01440f44` | `parse_bytecode__FUN_01440f44` | 184 | neighbor |
-| `01440ffc` | `parse_bytecode__src_parse_bytecode__01440ffc` | 2400 | source |
 
 ## `xplat/caffe2/torch/csrc/jit/mobile/parse_operators.cpp`
 
@@ -1794,12 +1213,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `014b0848` | `promoted_prim_ops__FUN_014b0848` | 320 | neighbor |
 | `014b0a14` | `promoted_prim_ops__src_promoted_prim_ops__014b0a14` | 1080 | source |
 
-## `xplat/caffe2/torch/csrc/jit/mobile/register_ops_common_utils.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `014b2e68` | `register_ops_common_utils__src_register_ops_common_utils__014b2e68` | 2000 | source |
-
 ## `xplat/caffe2/torch/csrc/jit/mobile/type_parser.cpp`
 
 | Address | Suggested name | Size | Basis |
@@ -1815,12 +1228,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `014b8fd8` | `type_parser__src_type_parser__014b8fd8` | 1188 | source |
 | `014b9500` | `type_parser__src_type_parser__014b9500` | 1604 | source |
 | `014b9bc0` | `type_parser__src_type_parser__014b9bc0` | 1028 | source |
-
-## `xplat/caffe2/torch/csrc/jit/runtime/operator.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `014a976c` | `operator__src_operator__014a976c` | 3324 | source |
 
 ## `xplat/caffe2/torch/csrc/jit/runtime/slice_indices_adjust.cpp`
 
@@ -1851,13 +1258,9 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0144a690` | `unpickler__src_unpickler__0144a690` | 332 | source |
 | `0144a800` | `unpickler__src_unpickler__0144a800` | 1076 | source |
 | `0144ad00` | `unpickler__src_unpickler__0144ad00` | 332 | source |
-| `0144ae74` | `unpickler__src_unpickler__0144ae74` | 9360 | source |
 | `0144d888` | `unpickler__src_storage_context__0144d888` | 256 | neighbor |
 | `0144da18` | `unpickler__src_Backend__0144da18` | 540 | neighbor |
 | `0144dc34` | `unpickler__FUN_0144dc34` | 176 | neighbor |
-| `0144dd64` | `unpickler__FUN_0144dd64` | 492 | neighbor |
-| `0144df54` | `unpickler__FUN_0144df54` | 504 | neighbor |
-| `0144e150` | `unpickler__FUN_0144e150` | 480 | neighbor |
 | `0144e334` | `unpickler__src_unpickler__0144e334` | 280 | source |
 | `0144e44c` | `unpickler__FUN_0144e44c` | 300 | neighbor |
 | `0144e634` | `unpickler__FUN_0144e634` | 320 | neighbor |
@@ -1871,92 +1274,23 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0144f6d0` | `unpickler__FUN_0144f6d0` | 628 | neighbor |
 | `0144f948` | `unpickler__FUN_0144f948` | 524 | neighbor |
 | `0144fb58` | `unpickler__FUN_0144fb58` | 564 | neighbor |
-| `0144fd90` | `unpickler__FUN_0144fd90` | 40 | neighbor |
-| `0144fdb8` | `unpickler__FUN_0144fdb8` | 24 | neighbor |
-| `0144fdd0` | `unpickler__src_unpickler__0144fdd0` | 508 | source |
-| `01450078` | `unpickler__FUN_01450078` | 72 | neighbor |
-| `014500c0` | `unpickler__FUN_014500c0` | 12 | neighbor |
+| `0144fdd0` | `unpickler__std::__ndk1::__function::__func<torch::jit::Unpickler::readGlobal(std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>const&,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>const&)::$_0,std::__ndk1::allocator<torch::jit::Unpickler::readGlobal(std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>const&,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>const&)::$_0>,void()>::vfunction7` | 508 | source |
 | `014500cc` | `unpickler__FUN_014500cc` | 548 | neighbor |
-| `014502f4` | `unpickler__FUN_014502f4` | 40 | neighbor |
-| `0145031c` | `unpickler__FUN_0145031c` | 24 | neighbor |
-| `01450334` | `unpickler__src_ivalue_inl__01450334` | 256 | neighbor |
-| `01450488` | `unpickler__FUN_01450488` | 72 | neighbor |
-| `014504d0` | `unpickler__FUN_014504d0` | 12 | neighbor |
-| `014504dc` | `unpickler__FUN_014504dc` | 40 | neighbor |
-| `01450504` | `unpickler__FUN_01450504` | 24 | neighbor |
-| `0145051c` | `unpickler__src_unpickler__0145051c` | 616 | source |
-| `01450830` | `unpickler__FUN_01450830` | 72 | neighbor |
-| `01450878` | `unpickler__FUN_01450878` | 12 | neighbor |
-| `01450884` | `unpickler__FUN_01450884` | 40 | neighbor |
-| `014508ac` | `unpickler__FUN_014508ac` | 24 | neighbor |
-| `014508c4` | `unpickler__src_ivalue_inl__014508c4` | 2084 | neighbor |
-| `01451260` | `unpickler__FUN_01451260` | 72 | neighbor |
-| `014512a8` | `unpickler__FUN_014512a8` | 12 | neighbor |
+| `0145051c` | `unpickler__std::__ndk1::__function::__func<torch::jit::Unpickler::readGlobal(std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>const&,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>const&)::$_2,std::__ndk1::allocator<torch::jit::Unpickler::readGlobal(std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>const&,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>const&)::$_2>,void()>::vfunction7` | 616 | source |
 | `014512b4` | `unpickler__FUN_014512b4` | 528 | neighbor |
 | `014514c8` | `unpickler__FUN_014514c8` | 876 | neighbor |
 | `01451894` | `unpickler__FUN_01451894` | 628 | neighbor |
-| `01451b0c` | `unpickler__FUN_01451b0c` | 76 | neighbor |
-| `01451b58` | `unpickler__FUN_01451b58` | 104 | neighbor |
-| `01451bc0` | `unpickler__FUN_01451bc0` | 108 | neighbor |
-| `01451c2c` | `unpickler__FUN_01451c2c` | 88 | neighbor |
-| `01451c84` | `unpickler__src_ivalue_inl__01451c84` | 748 | neighbor |
-| `01451fe0` | `unpickler__FUN_01451fe0` | 72 | neighbor |
-| `01452028` | `unpickler__FUN_01452028` | 12 | neighbor |
-| `01452034` | `unpickler__FUN_01452034` | 40 | neighbor |
-| `0145205c` | `unpickler__FUN_0145205c` | 24 | neighbor |
-| `01452074` | `unpickler__src_unpickler__01452074` | 716 | source |
-| `01452454` | `unpickler__FUN_01452454` | 72 | neighbor |
-| `0145249c` | `unpickler__FUN_0145249c` | 12 | neighbor |
-| `014524a8` | `unpickler__FUN_014524a8` | 576 | neighbor |
-| `01452700` | `unpickler__FUN_01452700` | 40 | neighbor |
-| `01452728` | `unpickler__FUN_01452728` | 24 | neighbor |
-| `01452740` | `unpickler__FUN_01452740` | 204 | neighbor |
-| `01452810` | `unpickler__FUN_01452810` | 72 | neighbor |
-| `01452858` | `unpickler__FUN_01452858` | 12 | neighbor |
-| `01452864` | `unpickler__FUN_01452864` | 40 | neighbor |
-| `0145288c` | `unpickler__FUN_0145288c` | 24 | neighbor |
-| `014528a4` | `unpickler__src_ivalue_inl__014528a4` | 636 | neighbor |
-| `01452bd8` | `unpickler__FUN_01452bd8` | 72 | neighbor |
-| `01452c20` | `unpickler__FUN_01452c20` | 12 | neighbor |
 | `01452c2c` | `unpickler__FUN_01452c2c` | 520 | neighbor |
-| `01452e38` | `unpickler__FUN_01452e38` | 76 | neighbor |
-| `01452e84` | `unpickler__FUN_01452e84` | 104 | neighbor |
-| `01452eec` | `unpickler__FUN_01452eec` | 80 | neighbor |
-| `01452f3c` | `unpickler__FUN_01452f3c` | 64 | neighbor |
-| `01452f7c` | `unpickler__FUN_01452f7c` | 764 | neighbor |
-| `014533b0` | `unpickler__FUN_014533b0` | 72 | neighbor |
-| `014533f8` | `unpickler__FUN_014533f8` | 12 | neighbor |
-| `01453404` | `unpickler__FUN_01453404` | 268 | neighbor |
 | `01453550` | `unpickler__FUN_01453550` | 524 | neighbor |
-| `01453760` | `unpickler__FUN_01453760` | 148 | neighbor |
-| `014537f4` | `unpickler__FUN_014537f4` | 164 | neighbor |
-| `01453898` | `unpickler__FUN_01453898` | 132 | neighbor |
-| `0145391c` | `unpickler__FUN_0145391c` | 140 | neighbor |
-| `014539a8` | `unpickler__FUN_014539a8` | 136 | neighbor |
-| `01453a30` | `unpickler__FUN_01453a30` | 152 | neighbor |
-| `01453ac8` | `unpickler__FUN_01453ac8` | 1116 | neighbor |
-| `01454144` | `unpickler__FUN_01454144` | 72 | neighbor |
-| `0145418c` | `unpickler__FUN_0145418c` | 12 | neighbor |
 | `01454198` | `unpickler__FUN_01454198` | 524 | neighbor |
-| `014543a8` | `unpickler__FUN_014543a8` | 40 | neighbor |
-| `014543d0` | `unpickler__FUN_014543d0` | 24 | neighbor |
-| `014543e8` | `unpickler__src_unpickler__014543e8` | 3420 | source |
-| `01455400` | `unpickler__FUN_01455400` | 72 | neighbor |
-| `01455448` | `unpickler__FUN_01455448` | 12 | neighbor |
+| `014543e8` | `unpickler__std::__ndk1::__function::__func<torch::jit::Unpickler::rebuildSparseTensor()::$_10,std::__ndk1::allocator<torch::jit::Unpickler::rebuildSparseTensor()::$_10>,void()>::vfunction7` | 3420 | source |
 | `01455454` | `unpickler__src_ivalue__01455454` | 292 | neighbor |
-| `0145559c` | `unpickler__FUN_0145559c` | 44 | neighbor |
-| `014555c8` | `unpickler__FUN_014555c8` | 24 | neighbor |
-| `014555e0` | `unpickler__src_unpickler__014555e0` | 4312 | source |
-| `01456aa4` | `unpickler__FUN_01456aa4` | 72 | neighbor |
-| `01456aec` | `unpickler__FUN_01456aec` | 12 | neighbor |
-| `01456af8` | `unpickler__src_ivalue_inl__01456af8` | 608 | neighbor |
+| `014555e0` | `unpickler__std::__ndk1::__function::__func<torch::jit::Unpickler::rebuildTensor(bool)::$_11,std::__ndk1::allocator<torch::jit::Unpickler::rebuildTensor(bool)::$_11>,void()>::vfunction7` | 4312 | source |
 | `01456e7c` | `unpickler__src_TensorImpl__01456e7c` | 320 | neighbor |
 | `01456fc4` | `unpickler__FUN_01456fc4` | 92 | neighbor |
 | `01457070` | `unpickler__FUN_01457070` | 876 | neighbor |
 | `0145740c` | `unpickler__FUN_0145740c` | 880 | neighbor |
-| `014577ac` | `unpickler__FUN_014577ac` | 44 | neighbor |
-| `014577d8` | `unpickler__FUN_014577d8` | 24 | neighbor |
-| `014577f0` | `unpickler__src_unpickler__014577f0` | 1852 | source |
+| `014577f0` | `unpickler__std::__ndk1::__function::__func<torch::jit::Unpickler::rebuildTensorFromTypeV2()::$_12,std::__ndk1::allocator<torch::jit::Unpickler::rebuildTensorFromTypeV2()::$_12>,void()>::vfunction7` | 1852 | source |
 
 ## `xplat/caffe2/torch/csrc/profiler/perf.cpp`
 
@@ -1970,8 +1304,7 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `014ccc54` | `Executor__src_Executor__014ccc54` | 180 | source |
-| `014ccd4c` | `Executor__FUN_014ccd4c` | 56 | neighbor |
-| `014ccd98` | `Executor__src_Executor__014ccd98` | 88 | source |
+| `014ccd98` | `Executor__folly::Executor::vfunction7` | 88 | source |
 
 ## `xplat/folly/File.cpp`
 
@@ -2020,19 +1353,7 @@ Grouped by the source path a function's strings name. A function that names seve
 | `00f59b48` | `CPUThreadPoolExecutor__FUN_00f59b48` | 16 | neighbor |
 | `00f59b58` | `CPUThreadPoolExecutor__FUN_00f59b58` | 28 | neighbor |
 | `00f59b74` | `CPUThreadPoolExecutor__FUN_00f59b74` | 100 | neighbor |
-| `00f59bdc` | `CPUThreadPoolExecutor__FUN_00f59bdc` | 156 | neighbor |
-| `00f59c78` | `CPUThreadPoolExecutor__FUN_00f59c78` | 20 | neighbor |
-| `00f59c8c` | `CPUThreadPoolExecutor__FUN_00f59c8c` | 40 | neighbor |
-| `00f59cb4` | `CPUThreadPoolExecutor__FUN_00f59cb4` | 108 | neighbor |
-| `00f59d20` | `CPUThreadPoolExecutor__FUN_00f59d20` | 100 | neighbor |
 | `00f59d84` | `CPUThreadPoolExecutor__FUN_00f59d84` | 340 | neighbor |
-| `00f59ed8` | `CPUThreadPoolExecutor__FUN_00f59ed8` | 20 | neighbor |
-| `00f59eec` | `CPUThreadPoolExecutor__FUN_00f59eec` | 44 | neighbor |
-| `00f59f18` | `CPUThreadPoolExecutor__FUN_00f59f18` | 600 | neighbor |
-| `00f5a1c0` | `CPUThreadPoolExecutor__FUN_00f5a1c0` | 308 | neighbor |
-| `00f5a374` | `CPUThreadPoolExecutor__FUN_00f5a374` | 616 | neighbor |
-| `00f5a5e4` | `CPUThreadPoolExecutor__FUN_00f5a5e4` | 864 | neighbor |
-| `00f5a94c` | `CPUThreadPoolExecutor__FUN_00f5a94c` | 28 | neighbor |
 | `00f5a968` | `CPUThreadPoolExecutor__FUN_00f5a968` | 272 | neighbor |
 | `00f5aa78` | `CPUThreadPoolExecutor__FUN_00f5aa78` | 452 | neighbor |
 | `00f5ad50` | `CPUThreadPoolExecutor__FUN_00f5ad50` | 236 | neighbor |
@@ -2055,10 +1376,8 @@ Grouped by the source path a function's strings name. A function that names seve
 | `00f5cb5c` | `CPUThreadPoolExecutor__FUN_00f5cb5c` | 368 | neighbor |
 | `00f5ccd0` | `CPUThreadPoolExecutor__FUN_00f5ccd0` | 400 | neighbor |
 | `00f5ce60` | `CPUThreadPoolExecutor__FUN_00f5ce60` | 204 | neighbor |
-| `00f5cf30` | `CPUThreadPoolExecutor__FUN_00f5cf30` | 48 | neighbor |
 | `00f5cf78` | `CPUThreadPoolExecutor__FUN_00f5cf78` | 304 | neighbor |
 | `00f5d0a8` | `CPUThreadPoolExecutor__FUN_00f5d0a8` | 156 | neighbor |
-| `00f5d148` | `CPUThreadPoolExecutor__FUN_00f5d148` | 640 | neighbor |
 | `00f5d40c` | `CPUThreadPoolExecutor__FUN_00f5d40c` | 468 | neighbor |
 | `00f5d5e4` | `CPUThreadPoolExecutor__FUN_00f5d5e4` | 352 | neighbor |
 | `00f5d74c` | `CPUThreadPoolExecutor__FUN_00f5d74c` | 516 | neighbor |
@@ -2071,7 +1390,6 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `00fd45d4` | `ThreadPoolExecutor__src_ThreadPoolExecutor__00fd45d4` | 968 | source |
 | `00fd4a04` | `ThreadPoolExecutor__FUN_00fd4a04` | 184 | neighbor |
 | `00fd4b08` | `ThreadPoolExecutor__FUN_00fd4b08` | 1100 | neighbor |
 | `00fd501c` | `ThreadPoolExecutor__FUN_00fd501c` | 56 | neighbor |
@@ -2079,32 +1397,16 @@ Grouped by the source path a function's strings name. A function that names seve
 | `00fd5070` | `ThreadPoolExecutor__FUN_00fd5070` | 400 | neighbor |
 | `00fd5278` | `ThreadPoolExecutor__FUN_00fd5278` | 792 | neighbor |
 | `00fd5664` | `ThreadPoolExecutor__FUN_00fd5664` | 128 | neighbor |
-| `00fd5720` | `ThreadPoolExecutor__FUN_00fd5720` | 296 | neighbor |
 | `00fd5848` | `ThreadPoolExecutor__src_ThreadPoolExecutor__00fd5848` | 612 | source |
-| `00fd5b2c` | `ThreadPoolExecutor__FUN_00fd5b2c` | 52 | neighbor |
 | `00fd5b60` | `ThreadPoolExecutor__FUN_00fd5b60` | 96 | neighbor |
-| `00fd5bc0` | `ThreadPoolExecutor__FUN_00fd5bc0` | 472 | neighbor |
-| `00fd5db4` | `ThreadPoolExecutor__FUN_00fd5db4` | 316 | neighbor |
 | `00fd5ef0` | `ThreadPoolExecutor__FUN_00fd5ef0` | 348 | neighbor |
 | `00fd60c0` | `ThreadPoolExecutor__FUN_00fd60c0` | 476 | neighbor |
 | `00fd630c` | `ThreadPoolExecutor__FUN_00fd630c` | 228 | neighbor |
 | `00fd63f4` | `ThreadPoolExecutor__FUN_00fd63f4` | 104 | neighbor |
 | `00fd645c` | `ThreadPoolExecutor__FUN_00fd645c` | 260 | neighbor |
-| `00fd65d0` | `ThreadPoolExecutor__FUN_00fd65d0` | 144 | neighbor |
-| `00fd6660` | `ThreadPoolExecutor__FUN_00fd6660` | 116 | neighbor |
-| `00fd6710` | `ThreadPoolExecutor__FUN_00fd6710` | 20 | neighbor |
-| `00fd6724` | `ThreadPoolExecutor__FUN_00fd6724` | 40 | neighbor |
 | `00fd674c` | `ThreadPoolExecutor__FUN_00fd674c` | 300 | neighbor |
 | `00fd6878` | `ThreadPoolExecutor__FUN_00fd6878` | 900 | neighbor |
 | `00fd6c68` | `ThreadPoolExecutor__FUN_00fd6c68` | 500 | neighbor |
-| `00fd6e5c` | `ThreadPoolExecutor__FUN_00fd6e5c` | 20 | neighbor |
-| `00fd6e70` | `ThreadPoolExecutor__FUN_00fd6e70` | 40 | neighbor |
-| `00fd6e98` | `ThreadPoolExecutor__FUN_00fd6e98` | 8 | neighbor |
-| `00fd6ea0` | `ThreadPoolExecutor__FUN_00fd6ea0` | 32 | neighbor |
-| `00fd6ec0` | `ThreadPoolExecutor__FUN_00fd6ec0` | 16 | neighbor |
-| `00fd6ed0` | `ThreadPoolExecutor__FUN_00fd6ed0` | 24 | neighbor |
-| `00fd6ee8` | `ThreadPoolExecutor__FUN_00fd6ee8` | 72 | neighbor |
-| `00fd6f30` | `ThreadPoolExecutor__FUN_00fd6f30` | 12 | neighbor |
 | `00fd6f3c` | `ThreadPoolExecutor__FUN_00fd6f3c` | 324 | neighbor |
 | `00fd7088` | `ThreadPoolExecutor__FUN_00fd7088` | 92 | neighbor |
 | `00fd70f8` | `ThreadPoolExecutor__FUN_00fd70f8` | 68 | neighbor |
@@ -2138,7 +1440,6 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `014372b8` | `folly::toJson` | 1824 | tag |
 | `01437ac8` | `json__src_json__01437ac8` | 1348 | source |
 | `01438014` | `json__src_json__01438014` | 1156 | source |
 

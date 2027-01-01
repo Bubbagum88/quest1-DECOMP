@@ -217,4 +217,5 @@ The `libshell.so` used has sha256
 
 The class-recovered `libshell.so` from this trial is saved in
 `meta-apps/com.oculus.vrshell/native/libshell/class-recovery/`. The other
-committed decompiles are unchanged.
+committed decompiles were regenerated afterwards
+([decompile-regeneration-2027-01-01.md](decompile-regeneration-2027-01-01.md)).

@@ -26,7 +26,7 @@ def main():
         subset = re.search(r'only functions whose name matches `[^`]*`[^.\n]*\.?', old)
         keep = []
         for pat in (r'^Source: .*\n(?:firmware .*\n)?', r'^\(ShellEnv is .*\n', r'^BuildID.*\n', r'^Firmware: .*\n',
-                    r'^Loaded as: .*\n', r'^Behaviour.*\n', r'Backs shell specs[^.]*\.'):
+                    r'^Ghidra loads .*\n', r'^Loaded as: .*\n', r'^Behaviour.*\n', r'Backs shell specs[^.]*\.'):
             m = re.search(pat, old, re.M)
             if m:
                 keep.append(m.group(0).rstrip('\n'))

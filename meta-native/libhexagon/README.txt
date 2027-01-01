@@ -1,5 +1,6 @@
 libhexagon.so (/system/lib64, 78 KB, arm64: decompiled C (Ghidra 11.4.2), every non-thunk function.
 
+Ghidra loads the library at 0x100000, so addresses here are the ELF address + 0x100000.
 sha256 of the binary read: 98f3c3e33801b4f019e32ade9022b416c14d56930c59320200c1b75d2c870f00
 
 164 functions, 0 failed to decompile.
